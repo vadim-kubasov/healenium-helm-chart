@@ -19,6 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Get Last Tag
+        run: |
+          LATEST_TAG=$(git describe --tags --abbrev=0)
+          echo "Latest tag is $LATEST_TAG"
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -32,12 +37,6 @@ jobs:
 
       - name: Build Helm chart
         run: helm package ./charts/healenium
-
-      - name: Extract chart name and version
-        id: extract_chart_info
-        run: |
-          echo "chart_version=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
-          echo "chart version is ${{ env.chart_version }}"
 
       - name: Login to Amazon ECR
         id: login-ecr
