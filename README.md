@@ -1,22 +1,20 @@
 # infra-healenium-helm
 
-## How to push helm chart
+## How to push new helm chart version
 
-1 Build Helm Chart
-```shell
-cd charts
-helm package healenium
-```
+1. Update chart version to new version in `charts/healenium/Chart.yaml`
+    ```
+    ...
+    description: Healenium Helm chart for Kubernetes
+    version: 0.1.0 # This String need to update
+    sources:
+    ...
+    ```
 
-2 Authenticate your Helm client to the Amazon ECR registry
-```shell
-aws ecr get-login-password \
-     --region us-west-2 | helm registry login \
-     --username AWS \
-     --password-stdin 610696436048.dkr.ecr.us-west-2.amazonaws.com
-```
+2. Create and push new tag
+    ```sh
+    git tag 0.1.0
+    git push origin 0.1.0
+    ```
 
-3 Push the Helm chart using the helm push command
-```shell
-helm push healenium-TAG.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
-```
+3. GitHub Actions build and push new version of Helm Chart
