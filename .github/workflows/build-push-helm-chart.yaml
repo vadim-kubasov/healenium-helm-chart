@@ -56,4 +56,4 @@ jobs:
 
       - name: Verify Helm chart in ECR
         run: |
-          aws ecr describe-images --repository-name ${{ inputs.chart_name }} --region 
+          aws ecr describe-images --repository-name ${{ inputs.chart_name }} --region ${{ inputs.aws_region }}
