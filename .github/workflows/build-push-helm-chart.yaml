@@ -16,11 +16,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: TEST INPUTS
-        run: |
-          echo "aws-region is $AWS_REGION"
-          echo "chart_name is $CHART_NAME"
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,7 +24,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ inputs.aws_region }}
+          aws-region: $AWS_REGION
 
       - name: Install Helm
         run: |
@@ -42,15 +37,16 @@ jobs:
         id: extract_chart_info
         run: |
           echo "chart_version=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
+          echo "chart version is ${{ env.chart_version }}"
 
       - name: Login to Amazon ECR
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v1
+        uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Tag and push Helm chart to ECR
-        run: |
-          helm push ${{ inputs.chart_name }}-${{ env.chart_version }}.tgz oci://${{ inputs.aws_account_number }}.dkr.ecr.${{ inputs.aws_region }}.amazonaws.com/
-
-      - name: Verify Helm chart in ECR
-        run: |
-          aws ecr describe-images --repository-name ${{ inputs.chart_name }} --region ${{ inputs.aws_region }}
+#      - name: Tag and push Helm chart to ECR
+#        run: |
+#          helm push $CHART_NAME-${{ env.chart_version }}.tgz oci://$AWS_ACCOUNT_NUMBER.dkr.ecr.$AWS_REGION.amazonaws.com/
+#
+#      - name: Verify Helm chart in ECR
+#        run: |
+#          aws ecr describe-images --repository-name $CHART_NAME --region $AWS_REGION
