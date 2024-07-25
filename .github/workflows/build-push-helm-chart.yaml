@@ -6,20 +6,10 @@ on:
       - '*'
     branches:
       - main
-  workflow_dispatch:
-    inputs:
-      chart_name:
-        description: Chart name (default = 'healenium')
-        default: "healenium"
-        type: string
-      aws_region:
-        description: Target AWS Region
-        default: "us-west-2"
-        type: string
-      aws_account_number:
-        description: Target AWS Account Number
-        default: "610696436048"
-        type: string
+env:
+  CHART_NAME: "healenium"
+  AWS_REGION: "us-west-2"
+  AWS_ACCOUNT_NUMBER: "610696436048"
 
 jobs:
   deploy:
@@ -28,8 +18,8 @@ jobs:
     steps:
       - name: TEST INPUTS
         run: |
-          echo "aws-region is ${{ inputs.aws_region }}"
-          echo "chart_name is ${{ inputs.chart_name }}"
+          echo "aws-region is $AWS_REGION"
+          echo "chart_name is $CHART_NAME"
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,7 +48,7 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v1
 
       - name: Tag and push Helm chart to ECR
-        run: |          
+        run: |
           helm push ${{ inputs.chart_name }}-${{ env.chart_version }}.tgz oci://${{ inputs.aws_account_number }}.dkr.ecr.${{ inputs.aws_region }}.amazonaws.com/
 
       - name: Verify Helm chart in ECR
