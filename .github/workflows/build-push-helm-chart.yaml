@@ -26,6 +26,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: TEST INPUTS
+        run: |
+          echo "aws-region is ${{ inputs.aws_region }}"
+          echo "chart_name is ${{ inputs.chart_name }}"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
