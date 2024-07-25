@@ -8,7 +8,7 @@ cd charts
 helm package healenium
 ```
 
-2 Authenticate your Helm client to the Amazon ECR registry:
+2 Authenticate your Helm client to the Amazon ECR registry
 ```shell
 aws ecr get-login-password \
      --region us-west-2 | helm registry login \
