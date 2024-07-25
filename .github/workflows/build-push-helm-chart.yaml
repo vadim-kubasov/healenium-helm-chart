@@ -8,8 +8,6 @@ on:
       - main
 env:
   CHART_NAME: "healenium"
-  AWS_REGION: "us-west-2"
-  AWS_ACCOUNT_NUMBER: "610696436048"
 
 jobs:
   deploy:
@@ -22,9 +20,6 @@ jobs:
       - name: Get latest tag
         uses: actions-ecosystem/action-get-latest-tag@v1
         id: get-latest-tag
-
-      - name: Check latest tag
-        run: echo "${{ steps.get-latest-tag.outputs.tag }}"
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -44,10 +39,10 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-#      - name: Tag and push Helm chart to ECR
-#        run: |
-#          helm push $CHART_NAME-${{ env.chart_version }}.tgz oci://$AWS_ACCOUNT_NUMBER.dkr.ecr.$AWS_REGION.amazonaws.com/
-#
-#      - name: Verify Helm chart in ECR
-#        run: |
-#          aws ecr describe-images --repository-name $CHART_NAME --region $AWS_REGION
+      - name: Tag and push Helm chart to ECR
+        run: |
+          helm push $CHART_NAME-${{ steps.get-latest-tag.outputs.tag }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
+
+      - name: Verify Helm chart in ECR
+        run: |
+          aws ecr describe-images --repository-name $CHART_NAME --region $AWS_REGION
