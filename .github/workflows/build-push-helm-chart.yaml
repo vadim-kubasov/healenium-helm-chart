@@ -49,3 +49,10 @@ jobs:
       - name: Verify Helm chart in ECR
         run: |
           aws ecr describe-images --repository-name $CHART_NAME --region $AWS_REGION
+
+      - name: Run chart-releaser job
+        uses: helm/chart-releaser-action@v2.0.10
+        with:
+           charts_dir: 'charts'
+        env:
+          CR_TOKEN: "${{ secrets.GHA_TOKEN }}"
