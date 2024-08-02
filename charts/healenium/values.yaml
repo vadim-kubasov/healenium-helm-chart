@@ -5,6 +5,7 @@ hlmbackend:
   tag: 3.4.3
   port: 7878
   address: http://localhost:7878
+  priorityClassName: ""
   resources:
     requests:
       cpu: 200m
@@ -34,6 +35,7 @@ imitator:
   repository: healenium/hlm-selector-imitator
   tag: 1.3
   port: 8000
+  priorityClassName: ""
   resources:
     requests:
       cpu: 100m
@@ -49,6 +51,7 @@ hlmproxy:
   repository: healenium/hlm-proxy
   tag: 1.3.9
   port: 8085
+  priorityClassName: ""
   resources:
     requests:
       cpu: 200m

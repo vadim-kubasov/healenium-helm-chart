@@ -15,6 +15,9 @@ spec:
       labels:
         component: {{ .Values.hlmbackend.name }}
     spec:
+      {{- if .Values.hlmbackend.priorityClassName }}
+        priorityClassName: {{ .Values.hlmbackend.priorityClassName | quote }}
+      {{- end }}
       containers:
         - name: hlm-backend
           image: "{{ .Values.hlmbackend.repository }}:{{ .Values.hlmbackend.tag }}"
