@@ -54,6 +54,6 @@ jobs:
       - name: Run chart-releaser job
         uses: helm/chart-releaser-action@v1.6.0
         with:
-           charts_dir: 'charts'
+           charts_dir: charts
         env:
           CR_TOKEN: "${{ secrets.GHA_TOKEN }}"
