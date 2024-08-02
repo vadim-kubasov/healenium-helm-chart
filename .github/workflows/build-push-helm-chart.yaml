@@ -21,7 +21,7 @@ jobs:
       - name: Get chart version tag
         id: get_chart_tag
         run: |
-          get_tag=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
+          get_chart_tag=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
           echo "chart_version=$get_chart_tag" >> $GITHUB_OUTPUT
 
       - name: Configure AWS credentials
