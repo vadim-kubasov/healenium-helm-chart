@@ -15,9 +15,9 @@ spec:
       labels:
         app: {{ .Values.imitator.name }}
     spec:
-      {{- if .Values.imitator.priorityClassName }}
-        priorityClassName: {{ .Values.imitator.priorityClassName | quote }}
-      {{- end }}
+    {{- if .Values.imitator.priorityClassName }}
+      priorityClassName: {{ .Values.imitator.priorityClassName | quote }}
+    {{- end }}
       containers:
         - name: {{ .Values.imitator.name }}
           image: "{{ .Values.imitator.repository }}:{{ .Values.imitator.tag }}"

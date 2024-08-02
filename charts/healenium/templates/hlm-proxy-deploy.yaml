@@ -16,9 +16,9 @@ spec:
       labels:
         component: {{ .Values.hlmproxy.name }}
     spec:
-      {{- if .Values.hlmproxy.priorityClassName }}
-        priorityClassName: {{ .Values.hlmproxy.priorityClassName | quote }}
-      {{- end }}
+    {{- if .Values.hlmproxy.priorityClassName }}
+      priorityClassName: {{ .Values.hlmproxy.priorityClassName | quote }}
+    {{- end }}
       containers:
         - name: hlm-proxy
           image: "{{ .Values.hlmproxy.repository }}:{{ .Values.hlmproxy.tag }}"
