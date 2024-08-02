@@ -21,6 +21,13 @@ spec:
             name: {{ $hlmBackendName }}
             port:
               name: headless
+      - path: /screenshots
+        pathType: Prefix  
+        backend:
+          service:
+            name: {{ $hlmBackendName }}
+            port:
+              name: headless
       - path: /imitate
         pathType: Prefix  
         backend:
