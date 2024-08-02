@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - 'charts/healenium/Chart.yaml'
-  workflow_dispatch:
     
 env:
   CHART_NAME: "healenium"
