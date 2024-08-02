@@ -11,7 +11,7 @@ env:
   CHART_NAME: "healenium"
 
 jobs:
-  deploy:
+  build_and_push:
     runs-on: ubuntu-latest
 
     steps:
