@@ -2,8 +2,10 @@ name: Deploy Helm Chart to ECR
 
 on:
   push:
-    tags:
-      - '*'
+    branches:
+      - main
+    paths:
+      - 'charts/healenium/Chart.yaml'
 
 env:
   CHART_NAME: "healenium"
@@ -16,9 +18,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Get latest tag
-        uses: actions-ecosystem/action-get-latest-tag@v1
-        id: get-latest-tag
+      - name: Get chart version tag
+        id: get_chart_tag
+        run: |
+          get_tag=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
+          echo "chart_version=$get_chart_tag" >> $GITHUB_OUTPUT
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -40,7 +44,7 @@ jobs:
 
       - name: Tag and push Helm chart to ECR
         run: |
-          helm push $CHART_NAME-${{ steps.get-latest-tag.outputs.tag }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
+          helm push $CHART_NAME-${{ steps.get_chart_tag.outputs.chart_version }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
 
       - name: Verify Helm chart in ECR
         run: |
