@@ -27,7 +27,9 @@ Healenium Helm chart for Kubernetes
 | hlmproxy.environment.appium_server_url | string | `"http://host.docker.internal:4723/wd/hub"` | address to appium |
 | hlmproxy.environment.hlm_log_level | string | `"info"` | hlm proxy hlm_log_level can be `info` or `debug` |
 | hlmproxy.environment.selenium_server_url | string | `"http://selenium-hub.default.svc:4444"` | address to selenium |
-| hlmproxy.healing | object | `{"healenabled":true,"recoverytries":1,"scorecap":0.6}` | hlm backend additional healing parameters |
+| hlmproxy.healing.healenabled | bool | `true` | hlm proxy healenabled can be `info` or `debug` |
+| hlmproxy.healing.recoverytries | int | `1` | hlm proxy recoverytries |
+| hlmproxy.healing.scorecap | float | `0.6` | hlm proxy scorecap |
 | hlmproxy.name | string | `"hlm-proxy"` | default name of hlm proxy imitator |
 | hlmproxy.port | int | `8085` | hlm proxy default port |
 | hlmproxy.priorityClassName | string | `""` | hlm proxy priorityClassName |

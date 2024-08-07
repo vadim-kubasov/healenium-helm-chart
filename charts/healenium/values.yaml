@@ -140,10 +140,16 @@ hlmproxy:
     # -- hlm proxy hlm_log_level can be `info` or `debug`
     hlm_log_level: info
 
-  # -- hlm backend additional healing parameters
+  # hlm proxy additional healing parameters
   healing:
+
+    # -- hlm proxy healenabled can be `info` or `debug`
     healenabled: true
+
+    # -- hlm proxy recoverytries
     recoverytries: 1
+
+    # -- hlm proxy scorecap
     scorecap: .6
 
 ## Ingress configuration
