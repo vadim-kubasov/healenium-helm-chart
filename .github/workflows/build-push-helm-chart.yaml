@@ -41,11 +41,9 @@ jobs:
 
       - name: Upload chart file
         uses: actions/upload-artifact@v4
-        env:
-          FULL_CHART_NAME=${{ steps.get-tag.outputs.full-chart-name }}
         with:
-          name: $FULL_CHART_NAME
-          path: $FULL_CHART_NAME.tgz
+          name: ${{ steps.get-tag.outputs.full-chart-name }}
+          path: ${{ steps.get-tag.outputs.full-chart-name }}.tgz
 
   push:
     runs-on: ubuntu-latest
