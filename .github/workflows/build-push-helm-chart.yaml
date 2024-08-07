@@ -11,19 +11,42 @@ env:
   CHART_NAME: "healenium"
 
 jobs:
-  build_and_push:
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Get chart version tag
-        id: get_chart_tag
+        id: get-tag
         run: |
-          get_chart_tag=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
-          echo "chart_version=$get_chart_tag" >> $GITHUB_OUTPUT
+          GET_CHART_TAG=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
+          echo "full-chart-name=$CHART_NAME-$GET_CHART_TAG" >> $GITHUB_OUTPUT
 
+      - name: Install helm
+        run: |
+          curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+
+      - name: Helm lint
+        run: helm lint ./charts/healenium
+
+      - name: Build Helm chart
+        run: helm package ./charts/healenium
+
+      - name: Upload chart file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.get-tag.outputs.full-chart-name }}
+          path: ${{ steps.get-tag.outputs.full-chart-name }}.tgz
+
+  push:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -31,28 +54,19 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: "us-west-2"
 
-      - name: Install Helm
-        run: |
-          curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
-
-      - name: Build Helm chart
-        run: helm package ./charts/healenium
-
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Tag and push Helm chart to ECR
+      - name: Get build chart
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.full-chart-name }}
+
+      - name: Push Helm chart to ECR
         run: |
-          helm push $CHART_NAME-${{ steps.get_chart_tag.outputs.chart_version }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
+          helm push ${{ needs.build.outputs.full-chart-name }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
 
       - name: Verify Helm chart in ECR
         run: |
-          aws ecr describe-images --repository-name $CHART_NAME --region $AWS_REGION
-
-      - name: Run chart-releaser job
-        uses: helm/chart-releaser-action@v1.6.0
-        with:
-           charts_dir: charts
-        env:
-          CR_TOKEN: "${{ secrets.GHA_TOKEN }}"
+          aws ecr describe-images --repository-name $CHART_NAME --region us-west-2
