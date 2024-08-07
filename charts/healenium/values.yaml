@@ -1,11 +1,25 @@
-
+## Hlm backend configuration
 hlmbackend:
+
+  # -- default name of hlm backend
   name: hlm-backend
+
+  # -- hlm backend repository
   repository: healenium/hlm-backend
+
+  # -- hlm backend repository tag
   tag: 3.4.3
+
+  # -- hlm backend default port
   port: 7878
+
+  # -- address to hlm backend
   address: http://localhost:7878
+
+  # -- hlm backend priorityClassName
   priorityClassName: ""
+
+  # -- hlm backend resources configuration
   resources:
     requests:
       cpu: 200m
@@ -13,29 +27,61 @@ hlmbackend:
     limits:
       cpu: 1000m
       memory: 2048Mi
+
+  # -- hlm backend additional environment variables
   environment:
     key_selector_url: false
     collect_metrics: true
     find_elements_auto_healing: false
     hlm_log_level: info
 
+## Postgresql configuration
 postgresql:
+
+  # -- Install postgresql sub chart
   installdep:
     enable: false
+
+  # Postgresql endpoint configuration
   endpoint:
+
+    # -- postgresql endpoint
     address: db-postgresql.default.svc.cluster.local
+
+    # -- postgresql port
     port: 5432
+
+    # -- postgresql user
     user: healenium_user
+
+    # -- postgresql database name
     dbName: healenium
+
+    # -- postgresql schema
     schema: healenium
+
+    # -- postgresql password
     password: YDk2nmNs4s9aCP6K
 
+## Hlm selector imitator configuration
 imitator:
+
+  # -- default name of hlm selector imitator
   name: hlm-selector-imitator
+
+  # -- hlm selector imitator repository
   repository: healenium/hlm-selector-imitator
+
+  # -- hlm selector imitator repository tag
   tag: 1.3
+
+  # -- hlm selector imitator default port
   port: 8000
+
+  # -- hlm selector imitator priorityClassName
   priorityClassName: ""
+
+  # -- hlm selector imitator resources configuration
   resources:
     requests:
       cpu: 100m
@@ -44,14 +90,28 @@ imitator:
       cpu: 500m
       memory: 512Mi
 
+## Hlm proxy configuration
 hlmproxy:
-  # IF YOU USE HLM-WEB FOR JAVA TESTS SET ENABLE TO false
+
+  # -- if you use hlm-web for java tests set enable to false
   enable: true
+
+  # -- default name of hlm proxy imitator
   name: hlm-proxy
+
+  # -- hlm proxy repository
   repository: healenium/hlm-proxy
+
+  # -- hlm proxy repository tag
   tag: 1.3.9
+
+  # -- hlm proxy default port
   port: 8085
+
+  # -- hlm proxy priorityClassName
   priorityClassName: ""
+
+  # -- hlm proxy resources configuration
   resources:
     requests:
       cpu: 200m
@@ -59,19 +119,37 @@ hlmproxy:
     limits:
       cpu: 1000m
       memory: 2048Mi
+
+  # hlm proxy environment configuration
   environment:
+
+    # -- address to selenium
     selenium_server_url: http://selenium-hub.default.svc:4444
+
+    # -- address to appium
     appium_server_url: http://host.docker.internal:4723/wd/hub
+
+    # -- hlm proxy log level can be debug and info
     hlm_log_level: info
+
+  # -- hlm backend additional healing parameters
   healing:
     healenabled: true
     recoverytries: 1
     scorecap: .6
 
+## Ingress configuration
 ingress:
+
+  # -- enable ingress
   enable: true
-  # IF YOU HAVE SOME DOMAIN NAME SET INGRESS.USEDOMAINNAME to true
+
+  # -- if you have some domain name set ingress.usedomainname to true
   usedomainname: true
+
+  # -- Define ingressClassName
   ingressClassName: nginx
+
+  # -- list of hosts to ingress
   hosts:
     - healenium.k8s.com
