@@ -1,0 +1,38 @@
+{{- if .Values.hlmproxy.enable }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.hlmappium.name }}
+  labels:
+    component: {{ .Values.hlmappium.name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: {{ .Values.hlmappium.name }}
+  template:
+    metadata:
+      labels:
+        component: {{ .Values.hlmappium.name }}
+    spec:
+    {{- if .Values.hlmappium.priorityClassName }}
+      priorityClassName: {{ .Values.hlmappium.priorityClassName | quote }}
+    {{- end }}
+      containers:
+        - name: hlm-appium
+          image: "{{ .Values.hlmappium.repository }}:{{ .Values.hlmappium.tag }}"
+          env:
+            - name: "REMOTE_ADB"
+              value: "true"
+            - name: "ANDROID_DEVICES"
+              value: "{{ .Values.hlmnoderelay.name }}:{{ .Values.hlmnoderelay.port }}"
+            - name: "REMOTE_ADB_POLLING_SEC"
+              value: {{ .Values.hlmappium.environment.remote_adb_polling_sec }}
+          resources:
+            requests:
+              cpu: {{ .Values.hlmappium.resources.requests.cpu }}
+              memory: {{ .Values.hlmappium.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.hlmappium.resources.limits.cpu }}
+              memory: {{ .Values.hlmappium.resources.limits.memory }}
+{{- end }}

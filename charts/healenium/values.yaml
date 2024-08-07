@@ -152,6 +152,46 @@ hlmproxy:
     # -- hlm proxy scorecap
     scorecap: .6
 
+hlmappium:
+  name: hlm-appium
+  repository: appium/appium
+  tag: v2.11.1-p0
+  port: 4723
+  priorityClassName: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 400Mi
+    limits:
+      cpu: 150m
+      memory: 800Mi
+  environment:
+    remote_adb_polling_sec: 60
+
+hlmnoderelay:
+  name: hlm-node-relay
+  repository: selenium/node-base
+  tag: 4.22.0
+  port: 5555
+  priorityClassName: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 550Mi
+    limits:
+      cpu: 150m
+      memory: 900Mi
+  environment:
+    se_event_bus_host: selenium-hub
+    se_event_bus_publish_port: 4442
+    se_event_bus_subscribe_port: 4443
+    se_node_relay_status_endpoint: "/status"
+    maxSessions: 1
+    se_node_relay_browser_name: chrome
+    se_node_relay_platform_name: android
+    se_node_relay_platform_version: 12
+    
+
 ## Ingress configuration
 ingress:
 

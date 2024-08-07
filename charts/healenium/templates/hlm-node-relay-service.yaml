@@ -1,0 +1,14 @@
+{{- if .Values.hlmproxy.enable }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.hlmnoderelay.name }}
+spec:
+  selector:
+    component: {{ .Values.hlmnoderelay.name }}
+  ports:
+    - name: "tcp"
+      protocol: "TCP"
+      port: {{ .Values.hlmnoderelay.port }}
+      targetPort: {{ .Values.hlmnoderelay.port }}
+{{- end }}
