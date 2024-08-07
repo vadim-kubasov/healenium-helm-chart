@@ -14,8 +14,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
       new-tag: ${{ steps.get-tag.outputs.new-tag }}
+      full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
 
     steps:
       - name: Checkout
