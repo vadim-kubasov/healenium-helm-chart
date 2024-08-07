@@ -46,8 +46,8 @@ hlmbackend:
 ## Postgresql configuration
 postgresql:
 
-  # -- Install postgresql sub chart
   installdep:
+    # -- Install postgresql sub chart
     enable: false
 
   # Postgresql endpoint configuration
