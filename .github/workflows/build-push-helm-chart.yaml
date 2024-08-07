@@ -15,18 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
+      new-tag: ${{ steps.get-tag.outputs.new-tag }}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Get chart version tag
         id: get-tag
         run: |
           GET_CHART_TAG=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
+          echo "new-tag=$GET_CHART_TAG" >> $GITHUB_OUTPUT
           echo "full-chart-name=$CHART_NAME-$GET_CHART_TAG" >> $GITHUB_OUTPUT
 
-      - name: Install helm
+      - name: Install Helm
         run: |
           curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
 
@@ -38,15 +40,27 @@ jobs:
 
       - name: Upload chart file
         uses: actions/upload-artifact@v4
+        env:
+          FULL_CHART_NAME=${{ steps.get-tag.outputs.full-chart-name }}
         with:
-          name: ${{ steps.get-tag.outputs.full-chart-name }}
-          path: ${{ steps.get-tag.outputs.full-chart-name }}.tgz
+          name: $FULL_CHART_NAME
+          path: $FULL_CHART_NAME.tgz
 
   push:
     runs-on: ubuntu-latest
     needs: build
+    env:
+      FULL_CHART_NAME: ${{ needs.build.outputs.full-chart-name }}
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -61,12 +75,19 @@ jobs:
       - name: Get build chart
         uses: actions/download-artifact@v4
         with:
-          name: ${{ needs.build.outputs.full-chart-name }}
+          name: $FULL_CHART_NAME
 
       - name: Push Helm chart to ECR
         run: |
-          helm push ${{ needs.build.outputs.full-chart-name }}.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
+          helm push $FULL_CHART_NAME.tgz oci://610696436048.dkr.ecr.us-west-2.amazonaws.com/
 
       - name: Verify Helm chart in ECR
         run: |
           aws ecr describe-images --repository-name $CHART_NAME --region us-west-2
+      
+      - name: Create and push tag
+        env:
+          TAG_NAME: ${{ needs.build.outputs.new-tag }}
+        run: |
+          git tag $TAG_NAME
+          git push origin $TAG_NAME
