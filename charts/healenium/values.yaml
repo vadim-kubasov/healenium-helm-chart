@@ -28,11 +28,19 @@ hlmbackend:
       cpu: 1000m
       memory: 2048Mi
 
-  # -- hlm backend additional environment variables
+  # hlm backend additional environment variables
   environment:
+
+    # -- hlm backend key_selector_url can be `true` or `false`
     key_selector_url: false
+
+    # -- hlm backend collect_metrics can be `true` or `false`
     collect_metrics: true
+
+    # -- hlm backend find_elements_auto_healing can be `true` or `false`
     find_elements_auto_healing: false
+
+    # -- hlm backend hlm_log_level can be `info` or `debug`
     hlm_log_level: info
 
 ## Postgresql configuration
@@ -129,7 +137,7 @@ hlmproxy:
     # -- address to appium
     appium_server_url: http://host.docker.internal:4723/wd/hub
 
-    # -- hlm proxy log level can be debug and info
+    # -- hlm proxy hlm_log_level can be `info` or `debug`
     hlm_log_level: info
 
   # -- hlm backend additional healing parameters

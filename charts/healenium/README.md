@@ -13,7 +13,10 @@ Healenium Helm chart for Kubernetes
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | hlmbackend.address | string | `"http://localhost:7878"` | address to hlm backend |
-| hlmbackend.environment | object | `{"collect_metrics":true,"find_elements_auto_healing":false,"hlm_log_level":"info","key_selector_url":false}` | hlm backend additional environment variables |
+| hlmbackend.environment.collect_metrics | bool | `true` | hlm backend collect_metrics can be `true` or `false` |
+| hlmbackend.environment.find_elements_auto_healing | bool | `false` | hlm backend find_elements_auto_healing can be `true` or `false` |
+| hlmbackend.environment.hlm_log_level | string | `"info"` | hlm backend hlm_log_level can be `info` or `debug` |
+| hlmbackend.environment.key_selector_url | bool | `false` | hlm backend key_selector_url can be `true` or `false` |
 | hlmbackend.name | string | `"hlm-backend"` | default name of hlm backend |
 | hlmbackend.port | int | `7878` | hlm backend default port |
 | hlmbackend.priorityClassName | string | `""` | hlm backend priorityClassName |
@@ -22,7 +25,7 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.tag | string | `"3.4.3"` | hlm backend repository tag |
 | hlmproxy.enable | bool | `true` | if you use hlm-web for java tests set enable to false |
 | hlmproxy.environment.appium_server_url | string | `"http://host.docker.internal:4723/wd/hub"` | address to appium |
-| hlmproxy.environment.hlm_log_level | string | `"info"` | hlm proxy log level can be debug and info |
+| hlmproxy.environment.hlm_log_level | string | `"info"` | hlm proxy hlm_log_level can be `info` or `debug` |
 | hlmproxy.environment.selenium_server_url | string | `"http://selenium-hub.default.svc:4444"` | address to selenium |
 | hlmproxy.healing | object | `{"healenabled":true,"recoverytries":1,"scorecap":0.6}` | hlm backend additional healing parameters |
 | hlmproxy.name | string | `"hlm-proxy"` | default name of hlm proxy imitator |
