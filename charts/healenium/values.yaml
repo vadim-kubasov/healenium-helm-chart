@@ -131,6 +131,9 @@ hlmproxy:
   # hlm proxy environment configuration
   environment:
 
+    # -- selenium protocol
+    selenium_https: false
+
     # -- selenium host
     selenium_host: selenium-hub
     
