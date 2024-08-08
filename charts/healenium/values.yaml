@@ -155,12 +155,25 @@ hlmproxy:
     # -- hlm proxy scorecap
     scorecap: .6
 
+## Hlm appium configuration
 hlmappium:
+
+  # -- default name of hlm appium
   name: hlm-appium
+
+  # -- hlm appium repository
   repository: appium/appium
+
+  # -- hlm appium repository tag
   tag: v2.11.1-p0
+
+  # -- hlm appium default port
   port: 4723
+
+  # -- hlm appium priorityClassName
   priorityClassName: ""
+
+  # -- hlm appium resources configuration
   resources:
     requests:
       cpu: 50m
@@ -168,15 +181,32 @@ hlmappium:
     limits:
       cpu: 150m
       memory: 800Mi
+
+  # hlm appium additional environment variables
   environment:
+
+    # -- hlm appium remote_adb_polling_sec 
     remote_adb_polling_sec: 60
 
+## Hlm node relay configuration
 hlmnoderelay:
+
+  # -- default name of hlm node relay
   name: hlm-node-relay
+
+  # -- hlm node relay repository
   repository: selenium/node-base
+
+  # -- hlm node relay repository tag
   tag: 4.22.0
+
+  # -- hlm node relay default port
   port: 5555
+
+  # -- hlm node relay priorityClassName
   priorityClassName: ""
+
+  # -- hlm node relay resources configuration
   resources:
     requests:
       cpu: 50m
@@ -184,13 +214,29 @@ hlmnoderelay:
     limits:
       cpu: 150m
       memory: 900Mi
+
+  # hlm node relay additional environment variables    
   environment:
+
+    # -- hlm node relay default se_event_bus_publish_port 
     se_event_bus_publish_port: 4442
+
+    # -- hlm node relay default se_event_bus_subscribe_port 
     se_event_bus_subscribe_port: 4443
+
+    # -- hlm node relay default se_node_relay_status_endpoint 
     se_node_relay_status_endpoint: "/status"
+
+    # -- hlm node relay maxSessions 
     maxSessions: 1
+
+    # -- hlm node relay se_node_relay_browser_name
     se_node_relay_browser_name: chrome
+
+    # -- hlm node relay se_node_relay_platform_name
     se_node_relay_platform_name: android
+
+    # -- hlm node relay se_node_relay_platform_version
     se_node_relay_platform_version: 12
     
 
