@@ -135,7 +135,7 @@ hlmproxy:
     selenium_server_url: http://selenium-hub.default.svc:4444
 
     # -- address to appium
-    appium_server_url: http://host.docker.internal:4723/wd/hub
+    appium_server_url: http://hlm-appium:4723/wd/hub
 
     # -- hlm proxy hlm_log_level can be `info` or `debug`
     hlm_log_level: info
