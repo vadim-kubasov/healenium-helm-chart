@@ -13,9 +13,6 @@ hlmbackend:
   # -- hlm backend default port
   port: 7878
 
-  # -- address to hlm backend
-  address: http://localhost:7878
-
   # -- hlm backend priorityClassName
   priorityClassName: ""
 

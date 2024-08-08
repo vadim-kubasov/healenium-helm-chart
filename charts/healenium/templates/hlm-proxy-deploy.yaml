@@ -39,7 +39,7 @@ spec:
             - name: HEALENIUM_SERVICE
               value: "http://{{ .Values.hlmbackend.name }}:{{ .Values.hlmbackend.port }}"
             - name: HEALENIUM_SERVER_URL
-              value: {{ .Values.hlmbackend.address }}
+              value: "http://{{ if .Values.hlmproxy.enable }}{{ .Values.hlmbackend.name }}{{ else }}localhost{{ end }}:7878"
             - name: IMITATE_SERVICE
               value: "http://{{ .Values.imitator.name }}:{{ .Values.imitator.port }}"
             - name: HLM_LOG_LEVEL
