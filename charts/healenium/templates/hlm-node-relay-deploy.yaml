@@ -23,23 +23,23 @@ spec:
           image: "{{ .Values.hlmnoderelay.repository }}:{{ .Values.hlmnoderelay.tag }}"
           env:
             - name: "SE_EVENT_BUS_HOST"
-              value: {{ .Values.hlmnoderelay.environment.se_event_bus_host }}
+              value: "{{ .Values.hlmnoderelay.environment.se_event_bus_host }}"
             - name: "SE_EVENT_BUS_PUBLISH_PORT"
-              value: {{ .Values.hlmnoderelay.environment.se_event_bus_publish_port }}
+              value: "{{ .Values.hlmnoderelay.environment.se_event_bus_publish_port }}"
             - name: "SE_EVENT_BUS_SUBSCRIBE_PORT"
-              value: {{ .Values.hlmnoderelay.environment.se_event_bus_subscribe_port }}
+              value: "{{ .Values.hlmnoderelay.environment.se_event_bus_subscribe_port }}"
             - name: "SE_NODE_RELAY_URL"
               value: "http://{{ .Values.hlmappium.name }}:{{ .Values.hlmappium.port }}"
             - name: "SE_NODE_RELAY_STATUS_ENDPOINT"
-              value: {{ .Values.hlmnoderelay.environment.se_node_relay_status_endpoint }}
+              value: "{{ .Values.hlmnoderelay.environment.se_node_relay_status_endpoint }}"
             - name: "SE_NODE_RELAY_MAX_SESSIONS"
-              value: {{ .Values.hlmnoderelay.environment.maxSessions }}
+              value: "{{ .Values.hlmnoderelay.environment.maxSessions }}"
             - name: "SE_NODE_RELAY_BROWSER_NAME"
-              value: {{ .Values.hlmnoderelay.environment.se_node_relay_browser_name }}
+              value: "{{ .Values.hlmnoderelay.environment.se_node_relay_browser_name }}"
             - name: "SE_NODE_RELAY_PLATFORM_NAME"
-              value: {{ .Values.hlmnoderelay.environment.se_node_relay_platform_name }}
+              value: "{{ .Values.hlmnoderelay.environment.se_node_relay_platform_name }}"
             - name: "SE_NODE_RELAY_PLATFORM_VERSION"
-              value: {{ .Values.hlmnoderelay.environment.se_node_relay_platform_version }}
+              value: "{{ .Values.hlmnoderelay.environment.se_node_relay_platform_version }}"
           resources:
             requests:
               cpu: {{ .Values.hlmnoderelay.resources.requests.cpu }}
