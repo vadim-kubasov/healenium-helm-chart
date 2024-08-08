@@ -23,7 +23,7 @@ spec:
           image: "{{ .Values.hlmnoderelay.repository }}:{{ .Values.hlmnoderelay.tag }}"
           env:
             - name: "SE_EVENT_BUS_HOST"
-              value: "{{ .Values.hlmnoderelay.environment.se_event_bus_host }}"
+              value: "{{ .Values.hlmproxy.environment.selenium_host }}"
             - name: "SE_EVENT_BUS_PUBLISH_PORT"
               value: "{{ .Values.hlmnoderelay.environment.se_event_bus_publish_port }}"
             - name: "SE_EVENT_BUS_SUBSCRIBE_PORT"

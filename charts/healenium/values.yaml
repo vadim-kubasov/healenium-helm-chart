@@ -131,8 +131,11 @@ hlmproxy:
   # hlm proxy environment configuration
   environment:
 
-    # -- address to selenium
-    selenium_server_url: http://selenium-hub.default.svc:4444
+    # -- selenium host
+    selenium_host: selenium-hub
+    
+    # -- selenium port
+    selenium_port: 4444
 
     # -- address to appium
     appium_server_url: http://hlm-appium:4723/wd/hub
@@ -182,7 +185,6 @@ hlmnoderelay:
       cpu: 150m
       memory: 900Mi
   environment:
-    se_event_bus_host: selenium-hub
     se_event_bus_publish_port: 4442
     se_event_bus_subscribe_port: 4443
     se_node_relay_status_endpoint: "/status"

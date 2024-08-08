@@ -33,7 +33,7 @@ spec:
             - name: SCORE_CAP
               value: "{{ .Values.hlmproxy.healing.scorecap }}"
             - name: SELENIUM_SERVER_URL
-              value: {{ .Values.hlmproxy.environment.selenium_server_url }}
+              value: "{{ .Values.hlmproxy.environment.selenium_host }}:{{ .Values.hlmproxy.environment.selenium_port }}"
             - name: APPIUM_SERVER_URL
               value: {{ .Values.hlmproxy.environment.appium_server_url }}
             - name: HEALENIUM_SERVICE
