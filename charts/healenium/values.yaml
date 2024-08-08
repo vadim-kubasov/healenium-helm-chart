@@ -14,7 +14,7 @@ hlmbackend:
   port: 7878
 
   # -- hlm backend priorityClassName
-  priorityClassName: ""
+  priorityClassName: ""  
 
   # -- hlm backend resources configuration
   resources:
@@ -27,6 +27,9 @@ hlmbackend:
 
   # hlm backend additional environment variables
   environment:
+
+     # -- hlm backend java_opts configuration
+    java_opts: -Xms1024m -Xmx2048m
 
     # -- hlm backend key_selector_url can be `true` or `false`
     key_selector_url: false
