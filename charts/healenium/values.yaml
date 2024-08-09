@@ -25,6 +25,7 @@ hlmbackend:
       cpu: 1000m
       memory: 2048Mi
   
+  # -- hlm backend livenessProbe configuration
   livenessProbe:
     initialDelaySeconds: 10
     timeoutSeconds: 10
@@ -32,6 +33,7 @@ hlmbackend:
     successThreshold: 1
     failureThreshold: 2
   
+  # -- hlm backend readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 10
     timeoutSeconds: 10

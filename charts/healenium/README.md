@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 0.3.6](https://img.shields.io/badge/Version-0.3.6-informational?style=flat-square) ![AppVersion: 0.1.0](https://img.shields.io/badge/AppVersion-0.1.0-informational?style=flat-square)
+![Version: 0.4.2](https://img.shields.io/badge/Version-0.4.2-informational?style=flat-square) ![AppVersion: 0.1.0](https://img.shields.io/badge/AppVersion-0.1.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -22,10 +22,13 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.environment.collect_metrics | bool | `true` | hlm backend collect_metrics can be `true` or `false` |
 | hlmbackend.environment.find_elements_auto_healing | bool | `false` | hlm backend find_elements_auto_healing can be `true` or `false` |
 | hlmbackend.environment.hlm_log_level | string | `"info"` | hlm backend hlm_log_level can be `info` or `debug` |
+| hlmbackend.environment.java_opts | object | `{"Xms":"-Xms1024m","Xmx":"-Xmx2048m"}` | hlm backend java_opts configuration |
 | hlmbackend.environment.key_selector_url | bool | `false` | hlm backend key_selector_url can be `true` or `false` |
+| hlmbackend.livenessProbe | object | `{"failureThreshold":2,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend livenessProbe configuration |
 | hlmbackend.name | string | `"hlm-backend"` | default name of hlm backend |
 | hlmbackend.port | int | `7878` | hlm backend default port |
 | hlmbackend.priorityClassName | string | `""` | hlm backend priorityClassName |
+| hlmbackend.readinessProbe | object | `{"failureThreshold":2,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend readinessProbe configuration |
 | hlmbackend.repository | string | `"healenium/hlm-backend"` | hlm backend repository |
 | hlmbackend.resources | object | `{"limits":{"cpu":"1000m","memory":"2048Mi"},"requests":{"cpu":"200m","memory":"1024Mi"}}` | hlm backend resources configuration |
 | hlmbackend.tag | string | `"3.4.3"` | hlm backend repository tag |
