@@ -21,12 +21,13 @@ spec:
       containers:
         - name: hlm-backend
           image: "{{ .Values.hlmbackend.repository }}:{{ .Values.hlmbackend.tag }}"
-          command:
-            - sh
-            - -c
-            - |
-              apk add --no-cache curl
-              exec java {{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }} -jar /healenium-backend.jar
+          # command:
+          #   - sh
+          #   - -c
+          #   - |
+          #     apk add --no-cache curl
+          #     exec java {{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }} -jar /healenium-backend.jar
+          command: ["java", "{{ .Values.hlmbackend.environment.java_opts.Xms }}", "{{ .Values.hlmbackend.environment.java_opts.Xmx }}", "-jar", "/healenium-backend.jar"]
           ports:
             - containerPort: {{ .Values.hlmbackend.port }}
               protocol: TCP
@@ -59,13 +60,17 @@ spec:
               cpu: {{ .Values.hlmbackend.resources.limits.cpu }}
               memory: {{ .Values.hlmbackend.resources.limits.memory }}
           livenessProbe:
-            exec:
-              command:
-                - sh
-                - -c
-                - |
-                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
-                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
+            # exec:
+            #   command:
+            #     - sh
+            #     - -c
+            #     - |
+            #       curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
+            #       curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
+            httpGet:
+              path: /healenium/selectors
+              port: {{ .Values.hlmbackend.port }}
+              scheme: HTTP
             initialDelaySeconds: {{ .Values.hlmbackend.livenessProbe.initialDelaySeconds }}
             timeoutSeconds: {{ .Values.hlmbackend.livenessProbe.timeoutSeconds }}
             periodSeconds: {{ .Values.hlmbackend.livenessProbe.periodSeconds }}
