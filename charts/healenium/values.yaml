@@ -29,17 +29,17 @@ hlmbackend:
   livenessProbe:
     initialDelaySeconds: 10
     timeoutSeconds: 10
-    periodSeconds: 30
+    periodSeconds: 15
     successThreshold: 1
-    failureThreshold: 2
+    failureThreshold: 5
   
   # -- hlm backend readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 10
     timeoutSeconds: 10
-    periodSeconds: 30
+    periodSeconds: 15
     successThreshold: 1
-    failureThreshold: 2
+    failureThreshold: 5
 
   # hlm backend additional environment variables
   environment:

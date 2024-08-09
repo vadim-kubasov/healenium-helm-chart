@@ -59,8 +59,8 @@ spec:
                 - sh
                 - -c
                 - |
-                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
-                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
+                  wget -qO- http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
+                  wget -qO- http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
             initialDelaySeconds: {{ .Values.hlmbackend.livenessProbe.initialDelaySeconds }}
             timeoutSeconds: {{ .Values.hlmbackend.livenessProbe.timeoutSeconds }}
             periodSeconds: {{ .Values.hlmbackend.livenessProbe.periodSeconds }}
