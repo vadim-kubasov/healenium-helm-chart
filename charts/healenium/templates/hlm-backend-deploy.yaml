@@ -52,3 +52,26 @@ spec:
             limits:
               cpu: {{ .Values.hlmbackend.resources.limits.cpu }}
               memory: {{ .Values.hlmbackend.resources.limits.memory }}
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - |
+                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
+                  curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
+            initialDelaySeconds: {{ .Values.hlmbackend.livenessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmbackend.livenessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmbackend.livenessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmbackend.livenessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmbackend.livenessProbe.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: /healenium/report
+              port: {{ .Values.hlmbackend.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.hlmbackend.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmbackend.readinessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmbackend.readinessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmbackend.readinessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmbackend.readinessProbe.failureThreshold }}

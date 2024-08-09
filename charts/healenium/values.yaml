@@ -24,6 +24,20 @@ hlmbackend:
     limits:
       cpu: 1000m
       memory: 2048Mi
+  
+  livenessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 2
+  
+  readinessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 2
 
   # hlm backend additional environment variables
   environment:
