@@ -37,7 +37,7 @@ hlmbackend:
   readinessProbe:
     initialDelaySeconds: 10
     timeoutSeconds: 10
-    periodSeconds: 15
+    periodSeconds: 30
     successThreshold: 1
     failureThreshold: 5
 
