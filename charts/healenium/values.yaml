@@ -43,7 +43,9 @@ hlmbackend:
   environment:
 
      # -- hlm backend java_opts configuration
-    java_opts: -Xms1024m -Xmx2048m
+    java_opts:
+      Xms: -Xms1024m
+      Xmx: -Xmx2048m
 
     # -- hlm backend key_selector_url can be `true` or `false`
     key_selector_url: false

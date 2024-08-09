@@ -21,12 +21,13 @@ spec:
       containers:
         - name: hlm-backend
           image: "{{ .Values.hlmbackend.repository }}:{{ .Values.hlmbackend.tag }}"
+          command: ["java", "{{ .Values.hlmbackend.environment.java_opts.Xms }}", "{{ .Values.hlmbackend.environment.java_opts.Xmx }}", "-jar", "/healenium-backend.jar"]
           ports:
             - containerPort: {{ .Values.hlmbackend.port }}
               protocol: TCP
           env:
             - name: JAVA_OPTS
-              value: "{{ .Values.hlmbackend.environment.java_opts }}"
+              value: "{{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }}"
             - name: SPRING_POSTGRES_DB
               value: {{ .Values.postgresql.endpoint.dbName }}
             - name: SPRING_POSTGRES_SCHEMA
