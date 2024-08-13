@@ -61,7 +61,7 @@ spec:
           {{- end }}
           livenessProbe:
             httpGet:
-              path: /
+              path: /status
               port: {{ .Values.hlmproxy.port }}
               scheme: HTTP
             initialDelaySeconds: {{ .Values.hlmproxy.livenessProbe.initialDelaySeconds }}
@@ -71,7 +71,7 @@ spec:
             failureThreshold: {{ .Values.hlmproxy.livenessProbe.failureThreshold }}
           readinessProbe:
             httpGet:
-              path: /
+              path: /status
               port: {{ .Values.hlmproxy.port }}
               scheme: HTTP
             initialDelaySeconds: {{ .Values.hlmproxy.readinessProbe.initialDelaySeconds }}
