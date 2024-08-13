@@ -15,9 +15,13 @@ spec:
       labels:
         component: {{ .Values.hlmnoderelay.name }}
     spec:
-    {{- if .Values.hlmnoderelay.priorityClassName }}
+      {{- if .Values.hlmnoderelay.priorityClassName }}
       priorityClassName: {{ .Values.hlmnoderelay.priorityClassName | quote }}
-    {{- end }}
+      {{- end }}
+      {{- if .Values.hlmnoderelay.securityContext }}
+      securityContext:
+        {{ toYaml .Values.hlmnoderelay.securityContext | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ .Values.hlmnoderelay.name }}
           image: "{{ .Values.hlmnoderelay.repository }}:{{ .Values.hlmnoderelay.tag }}"
@@ -47,4 +51,28 @@ spec:
             limits:
               cpu: {{ .Values.hlmnoderelay.resources.limits.cpu }}
               memory: {{ .Values.hlmnoderelay.resources.limits.memory }}
+          {{- if .Values.hlmnoderelay.containerSecurityContext }}
+          securityContext:
+            {{ toYaml .Values.hlmnoderelay.containerSecurityContext | nindent 12 }}
+          {{- end }}
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: {{ .Values.hlmnoderelay.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.hlmnoderelay.livenessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmnoderelay.livenessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmnoderelay.livenessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmnoderelay.livenessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmnoderelay.livenessProbe.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: {{ .Values.hlmnoderelay.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.hlmnoderelay.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmnoderelay.readinessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmnoderelay.readinessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmnoderelay.readinessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmnoderelay.readinessProbe.failureThreshold }}
 {{- end }}

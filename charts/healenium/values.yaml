@@ -288,6 +288,35 @@ hlmappium:
       cpu: 150m
       memory: 800Mi
 
+  # -- hlm appium securityContext
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- hlm appium containerSecurityContext
+  containerSecurityContext:
+    allowPrivilegeEscalation: false 
+    capabilities:
+      drop:
+        - NET_RAW
+        - ALL
+
+  # -- hlm appium livenessProbe configuration
+  livenessProbe:
+    initialDelaySeconds: 60
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 5
+  
+  # -- hlm appium readinessProbe configuration
+  readinessProbe:
+    initialDelaySeconds: 60
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 5
+
   # hlm appium additional environment variables
   environment:
 
@@ -320,6 +349,36 @@ hlmnoderelay:
     limits:
       cpu: 150m
       memory: 900Mi
+  
+  # -- hlm node relay securityContext
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- hlm node relay containerSecurityContext
+  containerSecurityContext:
+    allowPrivilegeEscalation: false 
+    capabilities:
+      drop:
+        - NET_RAW
+        - ALL
+
+  # -- hlm node relay livenessProbe configuration
+  livenessProbe:
+    initialDelaySeconds: 50
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 5
+  
+  # -- hlm node relay readinessProbe configuration
+  readinessProbe:
+    initialDelaySeconds: 50
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 5
+
 
   # hlm node relay additional environment variables    
   environment:
