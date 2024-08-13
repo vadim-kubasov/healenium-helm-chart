@@ -33,15 +33,30 @@ spec:
             - name: JAVA_OPTS
               value: "{{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }}"
             - name: SPRING_POSTGRES_DB
-              value: {{ .Values.postgresql.endpoint.dbName }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hlmbackend.name }}-postgres-config
+                  key: SPRING_POSTGRES_DB
             - name: SPRING_POSTGRES_SCHEMA
-              value: {{ .Values.postgresql.endpoint.schema }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hlmbackend.name }}-postgres-config
+                  key: SPRING_POSTGRES_SCHEMA
             - name: SPRING_POSTGRES_USER
-              value: {{ .Values.postgresql.endpoint.user }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hlmbackend.name }}-postgres-config
+                  key: SPRING_POSTGRES_USER
             - name: SPRING_POSTGRES_PASSWORD
-              value: {{ .Values.postgresql.endpoint.password }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hlmbackend.name }}-postgres-config
+                  key: SPRING_POSTGRES_PASSWORD
             - name: SPRING_POSTGRES_DB_HOST
-              value: {{ .Values.postgresql.endpoint.address }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hlmbackend.name }}-postgres-config
+                  key: SPRING_POSTGRES_DB_HOST
             - name: KEY_SELECTOR_URL
               value: "{{ .Values.hlmbackend.environment.key_selector_url }}"
             - name: COLLECT_METRICS
