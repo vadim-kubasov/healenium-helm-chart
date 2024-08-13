@@ -24,6 +24,23 @@ hlmbackend:
     limits:
       cpu: 1000m
       memory: 2048Mi
+
+  # -- hlm backend securityContext
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1001
+    runAsGroup: 1001
+    fsGroup: 1001
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- hlm backend containerSecurityContext
+  containerSecurityContext:
+    allowPrivilegeEscalation: false 
+    capabilities:
+      drop:
+        - NET_RAW
+        - ALL
   
   # -- hlm backend livenessProbe configuration
   livenessProbe:
@@ -116,6 +133,40 @@ imitator:
       cpu: 500m
       memory: 512Mi
 
+  # -- hlm selector imitator securityContext
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1001
+    runAsGroup: 1001
+    fsGroup: 1001
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- hlm selector imitator containerSecurityContext
+  containerSecurityContext:
+    allowPrivilegeEscalation: false 
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - NET_RAW
+        - ALL
+
+  # -- hlm selector imitator livenessProbe configuration
+  livenessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 3
+  
+  # -- hlm selector imitator readinessProbe configuration
+  readinessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 3
+
 ## Hlm proxy configuration
 hlmproxy:
 
@@ -145,6 +196,40 @@ hlmproxy:
     limits:
       cpu: 1000m
       memory: 2048Mi
+
+  # -- hlm proxy securityContext
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1001
+    runAsGroup: 1001
+    fsGroup: 1001
+    seccompProfile:
+      type: RuntimeDefault
+
+  # -- hlm proxy containerSecurityContext
+  containerSecurityContext:
+    allowPrivilegeEscalation: false 
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - NET_RAW
+        - ALL
+
+  # -- hlm proxy livenessProbe configuration
+  livenessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 3
+  
+  # -- hlm proxy readinessProbe configuration
+  readinessProbe:
+    initialDelaySeconds: 10
+    timeoutSeconds: 10
+    periodSeconds: 30
+    successThreshold: 1
+    failureThreshold: 3
 
   # hlm proxy environment configuration
   environment:

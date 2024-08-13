@@ -16,9 +16,13 @@ spec:
       labels:
         component: {{ .Values.hlmproxy.name }}
     spec:
-    {{- if .Values.hlmproxy.priorityClassName }}
+      {{- if .Values.hlmproxy.priorityClassName }}
       priorityClassName: {{ .Values.hlmproxy.priorityClassName | quote }}
-    {{- end }}
+      {{- end }}
+      {{- if .Values.hlmproxy.securityContext }}
+      securityContext:
+        {{ toYaml .Values.hlmproxy.securityContext | nindent 8 }}
+      {{- end }}
       containers:
         - name: hlm-proxy
           image: "{{ .Values.hlmproxy.repository }}:{{ .Values.hlmproxy.tag }}"
@@ -51,4 +55,28 @@ spec:
             limits:
               cpu: {{ .Values.hlmproxy.resources.limits.cpu }}
               memory: {{ .Values.hlmproxy.resources.limits.memory }}
+          {{- if .Values.hlmproxy.containerSecurityContext }}
+          securityContext:
+            {{ toYaml .Values.hlmproxy.containerSecurityContext | nindent 12 }}
+          {{- end }}
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.hlmproxy.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.hlmproxy.livenessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmproxy.livenessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmproxy.livenessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmproxy.livenessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmproxy.livenessProbe.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.hlmproxy.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.hlmproxy.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.hlmproxy.readinessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.hlmproxy.readinessProbe.periodSeconds }}
+            successThreshold: {{ .Values.hlmproxy.readinessProbe.successThreshold }}
+            failureThreshold: {{ .Values.hlmproxy.readinessProbe.failureThreshold }}
   {{- end }}

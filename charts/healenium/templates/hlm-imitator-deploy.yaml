@@ -15,9 +15,13 @@ spec:
       labels:
         app: {{ .Values.imitator.name }}
     spec:
-    {{- if .Values.imitator.priorityClassName }}
+      {{- if .Values.imitator.priorityClassName }}
       priorityClassName: {{ .Values.imitator.priorityClassName | quote }}
-    {{- end }}
+      {{- end }}
+      {{- if .Values.imitator.securityContext }}
+      securityContext:
+        {{ toYaml .Values.imitator.securityContext | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ .Values.imitator.name }}
           image: "{{ .Values.imitator.repository }}:{{ .Values.imitator.tag }}"
@@ -31,3 +35,27 @@ spec:
             limits:
               cpu: {{ .Values.imitator.resources.limits.cpu }}
               memory: {{ .Values.imitator.resources.limits.memory }}
+          {{- if .Values.imitator.containerSecurityContext }}
+          securityContext:
+            {{ toYaml .Values.imitator.containerSecurityContext | nindent 12 }}
+          {{- end }}
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.imitator.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.imitator.livenessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.imitator.livenessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.imitator.livenessProbe.periodSeconds }}
+            successThreshold: {{ .Values.imitator.livenessProbe.successThreshold }}
+            failureThreshold: {{ .Values.imitator.livenessProbe.failureThreshold }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.imitator.port }}
+              scheme: HTTP
+            initialDelaySeconds: {{ .Values.imitator.readinessProbe.initialDelaySeconds }}
+            timeoutSeconds: {{ .Values.imitator.readinessProbe.timeoutSeconds }}
+            periodSeconds: {{ .Values.imitator.readinessProbe.periodSeconds }}
+            successThreshold: {{ .Values.imitator.readinessProbe.successThreshold }}
+            failureThreshold: {{ .Values.imitator.readinessProbe.failureThreshold }}

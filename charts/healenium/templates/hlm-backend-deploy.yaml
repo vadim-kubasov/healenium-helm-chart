@@ -15,18 +15,16 @@ spec:
       labels:
         component: {{ .Values.hlmbackend.name }}
     spec:
-    {{- if .Values.hlmbackend.priorityClassName }}
+      {{- if .Values.hlmbackend.priorityClassName }}
       priorityClassName: {{ .Values.hlmbackend.priorityClassName | quote }}
-    {{- end }}
+      {{- end }}
+      {{- if .Values.hlmbackend.securityContext }}
+      securityContext:
+        {{ toYaml .Values.hlmbackend.securityContext | nindent 8 }}
+      {{- end }}
       containers:
         - name: hlm-backend
           image: "{{ .Values.hlmbackend.repository }}:{{ .Values.hlmbackend.tag }}"
-          # command:
-          #   - sh
-          #   - -c
-          #   - |
-          #     apk add --no-cache curl
-          #     exec java {{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }} -jar /healenium-backend.jar
           command: ["java", "{{ .Values.hlmbackend.environment.java_opts.Xms }}", "{{ .Values.hlmbackend.environment.java_opts.Xmx }}", "-jar", "/healenium-backend.jar"]
           ports:
             - containerPort: {{ .Values.hlmbackend.port }}
@@ -59,14 +57,11 @@ spec:
             limits:
               cpu: {{ .Values.hlmbackend.resources.limits.cpu }}
               memory: {{ .Values.hlmbackend.resources.limits.memory }}
+          {{- if .Values.hlmbackend.containerSecurityContext }}
+          securityContext:
+            {{ toYaml .Values.hlmbackend.containerSecurityContext | nindent 12 }}
+          {{- end }}
           livenessProbe:
-            # exec:
-            #   command:
-            #     - sh
-            #     - -c
-            #     - |
-            #       curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/report || exit 1
-            #       curl -f http://localhost:{{ .Values.hlmbackend.port }}/healenium/selector || exit 1
             httpGet:
               path: /healenium/selectors
               port: {{ .Values.hlmbackend.port }}
