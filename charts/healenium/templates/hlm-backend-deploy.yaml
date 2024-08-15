@@ -24,7 +24,7 @@ spec:
       {{- end }}
       containers:
         - name: hlm-backend
-          image: "{{ .Values.hlmbackend.repository }}:{{ .Values.hlmbackend.tag }}"
+          image: "{{ .Values.hlmbackend.image }}"
           command: ["java", "{{ .Values.hlmbackend.environment.java_opts.Xms }}", "{{ .Values.hlmbackend.environment.java_opts.Xmx }}", "-jar", "/healenium-backend.jar"]
           ports:
             - containerPort: {{ .Values.hlmbackend.port }}

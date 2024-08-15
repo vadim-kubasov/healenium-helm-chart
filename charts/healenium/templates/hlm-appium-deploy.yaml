@@ -24,7 +24,7 @@ spec:
       {{- end }}
       containers:
         - name: hlm-appium
-          image: "{{ .Values.hlmappium.repository }}:{{ .Values.hlmappium.tag }}"
+          image: "{{ .Values.hlmappium.image }}"
           env:
             - name: "REMOTE_ADB"
               value: "true"

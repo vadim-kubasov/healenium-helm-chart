@@ -24,7 +24,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ .Values.imitator.name }}
-          image: "{{ .Values.imitator.repository }}:{{ .Values.imitator.tag }}"
+          image: "{{ .Values.imitator.image }}"
           ports:
             - containerPort: {{ .Values.imitator.port }}
               protocol: TCP

@@ -4,14 +4,8 @@ hlmbackend:
   # -- default name of hlm backend
   name: hlm-backend
 
-  ## Hlm backend image configuration
+  # -- hlm backend image configuration
   image: healenium/hlm-backend:3.4.5
-
-  # # -- hlm backend repository
-  # repository: healenium/hlm-backend
-
-  # # -- hlm backend repository tag
-  # tag: 3.4.5
 
   # -- hlm backend default port
   port: 7878
@@ -115,11 +109,8 @@ imitator:
   # -- default name of hlm selector imitator
   name: hlm-selector-imitator
 
-  # -- hlm selector imitator repository
-  repository: healenium/hlm-selector-imitator
-
-  # -- hlm selector imitator repository tag
-  tag: 1.3
+  # -- hlm selector imitator image configuration
+  image: healenium/hlm-selector-imitator:1.3
 
   # -- hlm selector imitator default port
   port: 8000
@@ -179,11 +170,8 @@ hlmproxy:
   # -- default name of hlm proxy imitator
   name: hlm-proxy
 
-  # -- hlm proxy repository
-  repository: healenium/hlm-proxy
-
-  # -- hlm proxy repository tag
-  tag: 2.0.0
+  # -- hlm proxy image configuration
+  image: healenium/hlm-proxy:2.0.0
 
   # -- hlm proxy default port
   port: 8085
@@ -270,11 +258,8 @@ hlmappium:
   # -- default name of hlm appium
   name: hlm-appium
 
-  # -- hlm appium repository
-  repository: appium/appium
-
-  # -- hlm appium repository tag
-  tag: v2.11.1-p0
+  # -- hlm appium image configuration
+  image: appium/appium:v2.11.1-p0
 
   # -- hlm appium default port
   port: 4723
@@ -332,11 +317,8 @@ hlmnoderelay:
   # -- default name of hlm node relay
   name: hlm-node-relay
 
-  # -- hlm node relay repository
-  repository: selenium/node-base
-
-  # -- hlm node relay repository tag
-  tag: 4.22.0
+  # -- hlm node relay image configuration
+  image: selenium/node-base:4.22.0
 
   # -- hlm node relay default port
   port: 5555

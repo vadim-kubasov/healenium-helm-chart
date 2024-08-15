@@ -24,7 +24,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ .Values.hlmnoderelay.name }}
-          image: "{{ .Values.hlmnoderelay.repository }}:{{ .Values.hlmnoderelay.tag }}"
+          image: "{{ .Values.hlmnoderelay.image }}"
           env:
             - name: "SE_EVENT_BUS_HOST"
               value: "{{ .Values.hlmproxy.environment.selenium_host }}"

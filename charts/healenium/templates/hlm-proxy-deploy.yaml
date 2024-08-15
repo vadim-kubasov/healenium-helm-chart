@@ -25,7 +25,7 @@ spec:
       {{- end }}
       containers:
         - name: hlm-proxy
-          image: "{{ .Values.hlmproxy.repository }}:{{ .Values.hlmproxy.tag }}"
+          image: "{{ .Values.hlmproxy.image }}"
           ports:
             - containerPort: {{ .Values.hlmproxy.port }}
               protocol: TCP
