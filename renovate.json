@@ -1,6 +1,14 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["github>politico/infra-renovate"],
-    "packageRules": []
+    "packageRules": [
+      {
+        "commitMessageTopic": "helm values {{depName}}",
+        "fileMatch": [
+          "(^|/)values\\.ya?ml$"
+        ],
+        "pinDigests": false
+      }
+    ]
   }
   
