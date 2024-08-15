@@ -4,11 +4,14 @@ hlmbackend:
   # -- default name of hlm backend
   name: hlm-backend
 
-  # -- hlm backend repository
-  repository: healenium/hlm-backend
+  ## Hlm backend image configuration
+  image:
 
-  # -- hlm backend repository tag
-  tag: 3.4.5
+    # -- hlm backend repository
+    repository: healenium/hlm-backend
+
+    # -- hlm backend repository tag
+    tag: 3.4.5
 
   # -- hlm backend default port
   port: 7878
