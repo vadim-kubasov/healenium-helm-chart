@@ -3,11 +3,6 @@
     "extends": ["github>politico/infra-renovate"],
     "ignorePaths": [".github/**"],
     "packageRules": [
-      {
-        "commitMessageTopic": "helm values {{depName}}",
-        "fileMatch": ["\\values.yaml$"],
-        "pinDigests": false
-      }
     ]
   }
   
