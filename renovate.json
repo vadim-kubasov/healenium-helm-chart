@@ -3,6 +3,12 @@
     "extends": ["github>politico/infra-renovate"],
     "ignorePaths": [".github/**"],
     "packageRules": [
+      {
+        "enabled": true,
+        "matchDatasources": [
+          "docker"
+        ]
+      }
     ]
   }
   
