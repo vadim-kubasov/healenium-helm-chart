@@ -110,7 +110,7 @@ imitator:
   name: hlm-selector-imitator
 
   # -- hlm selector imitator image configuration
-  image: healenium/hlm-selector-imitator:1.3
+  image: healenium/hlm-selector-imitator:1.4
 
   # -- hlm selector imitator default port
   port: 8000
