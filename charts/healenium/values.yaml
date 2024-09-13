@@ -259,7 +259,7 @@ hlmappium:
   name: hlm-appium
 
   # -- hlm appium image configuration
-  image: appium/appium:v2.11.1-p0
+  image: appium/appium:v2.11.2-p0
 
   # -- hlm appium default port
   port: 4723
