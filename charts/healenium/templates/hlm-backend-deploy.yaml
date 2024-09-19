@@ -76,6 +76,7 @@ spec:
           securityContext:
             {{ toYaml .Values.hlmbackend.containerSecurityContext | nindent 12 }}
           {{- end }}
+          {{- if .Values.hlmbackend.livenessProbe.enabled }}
           livenessProbe:
             httpGet:
               path: /healenium/selectors
@@ -86,6 +87,8 @@ spec:
             periodSeconds: {{ .Values.hlmbackend.livenessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmbackend.livenessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmbackend.livenessProbe.failureThreshold }}
+          {{- end }}
+          {{- if .Values.hlmbackend.readinessProbe.enabled }}
           readinessProbe:
             httpGet:
               path: /healenium/report
@@ -96,3 +99,4 @@ spec:
             periodSeconds: {{ .Values.hlmbackend.readinessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmbackend.readinessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmbackend.readinessProbe.failureThreshold }}
+          {{- end }}
