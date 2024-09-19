@@ -11,7 +11,7 @@ hlmbackend:
   port: 7878
 
   # -- hlm backend priorityClassName
-  priorityClassName: ""  
+  priorityClassName: ""
 
   # -- hlm backend resources configuration
   resources:
@@ -33,12 +33,12 @@ hlmbackend:
 
   # -- hlm backend containerSecurityContext
   containerSecurityContext:
-    allowPrivilegeEscalation: false 
+    allowPrivilegeEscalation: false
     capabilities:
       drop:
         - NET_RAW
         - ALL
-  
+
   # -- hlm backend livenessProbe configuration
   livenessProbe:
     initialDelaySeconds: 10
@@ -46,7 +46,7 @@ hlmbackend:
     periodSeconds: 15
     successThreshold: 1
     failureThreshold: 5
-  
+
   # -- hlm backend readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 10
@@ -138,7 +138,7 @@ imitator:
 
   # -- hlm selector imitator containerSecurityContext
   containerSecurityContext:
-    allowPrivilegeEscalation: false 
+    allowPrivilegeEscalation: false
     readOnlyRootFilesystem: true
     capabilities:
       drop:
@@ -152,7 +152,7 @@ imitator:
     periodSeconds: 30
     successThreshold: 1
     failureThreshold: 3
-  
+
   # -- hlm selector imitator readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 10
@@ -213,7 +213,7 @@ hlmproxy:
     periodSeconds: 30
     successThreshold: 1
     failureThreshold: 3
-  
+
   # -- hlm proxy readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 10
@@ -230,7 +230,7 @@ hlmproxy:
 
     # -- selenium host
     selenium_host: selenium-hub
-    
+
     # -- selenium port
     selenium_port: 4444
 
@@ -283,7 +283,7 @@ hlmappium:
 
   # -- hlm appium containerSecurityContext
   containerSecurityContext:
-    allowPrivilegeEscalation: false 
+    allowPrivilegeEscalation: false
     capabilities:
       drop:
         - NET_RAW
@@ -296,7 +296,7 @@ hlmappium:
     periodSeconds: 30
     successThreshold: 1
     failureThreshold: 5
-  
+
   # -- hlm appium readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 60
@@ -334,7 +334,7 @@ hlmnoderelay:
     limits:
       cpu: 150m
       memory: 900Mi
-  
+
   # -- hlm node relay securityContext
   securityContext:
     seccompProfile:
@@ -355,7 +355,7 @@ hlmnoderelay:
     periodSeconds: 30
     successThreshold: 1
     failureThreshold: 5
-  
+
   # -- hlm node relay readinessProbe configuration
   readinessProbe:
     initialDelaySeconds: 50
@@ -365,19 +365,19 @@ hlmnoderelay:
     failureThreshold: 5
 
 
-  # hlm node relay additional environment variables    
+  # hlm node relay additional environment variables
   environment:
 
-    # -- hlm node relay default se_event_bus_publish_port 
+    # -- hlm node relay default se_event_bus_publish_port
     se_event_bus_publish_port: 4442
 
-    # -- hlm node relay default se_event_bus_subscribe_port 
+    # -- hlm node relay default se_event_bus_subscribe_port
     se_event_bus_subscribe_port: 4443
 
-    # -- hlm node relay default se_node_relay_status_endpoint 
+    # -- hlm node relay default se_node_relay_status_endpoint
     se_node_relay_status_endpoint: "/status"
 
-    # -- hlm node relay maxSessions 
+    # -- hlm node relay maxSessions
     maxSessions: 1
 
     # -- hlm node relay se_node_relay_browser_name
@@ -388,7 +388,7 @@ hlmnoderelay:
 
     # -- hlm node relay se_node_relay_platform_version
     se_node_relay_platform_version: 12
-    
+
 
 ## Ingress configuration
 ingress:
