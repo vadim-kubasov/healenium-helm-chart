@@ -309,10 +309,9 @@ hlmappium:
 
   # hlm appium additional environment variables
   environment:
-    - name: "REMOTE_ADB"
-      value: "true"
-    - name: "REMOTE_ADB_POLLING_SEC"
-      value: "60"
+
+    # -- hlm appium remote_adb_polling_sec 
+    remote_adb_polling_sec: 60
 
 ## Hlm node relay configuration
 hlmnoderelay:

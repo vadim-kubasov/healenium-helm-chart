@@ -26,12 +26,12 @@ spec:
         - name: hlm-appium
           image: "{{ .Values.hlmappium.image }}"
           env:
-            {{- range .Values.hlmappium.environment }}
-            - name: {{ .name }}
-              value: {{ .value | quote }}
-            {{- end }}
+            - name: "REMOTE_ADB"
+              value: "true"
             - name: "ANDROID_DEVICES"
               value: "{{ .Values.hlmnoderelay.name }}:{{ .Values.hlmnoderelay.port }}"
+            - name: "REMOTE_ADB_POLLING_SEC"
+              value: "{{ .Values.hlmappium.environment.remote_adb_polling_sec }}"
           resources:
             requests:
               cpu: {{ .Values.hlmappium.resources.requests.cpu }}
