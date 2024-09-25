@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.3.1](https://img.shields.io/badge/Version-1.3.1-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.7.0](https://img.shields.io/badge/Version-1.7.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -13,8 +13,8 @@ Healenium Helm chart for Kubernetes
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | hlmappium.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm appium containerSecurityContext |
-| hlmappium.environment.remote_adb_polling_sec | int | `60` | hlm appium remote_adb_polling_sec  |
-| hlmappium.image | string | `"appium/appium:v2.11.1-p0"` | hlm appium image configuration |
+| hlmappium.environment.remote_adb_polling_sec | int | `60` | hlm appium remote_adb_polling_sec |
+| hlmappium.image | string | `"appium/appium:v2.11.2-p0"` | hlm appium image configuration |
 | hlmappium.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm appium livenessProbe configuration |
 | hlmappium.name | string | `"hlm-appium"` | default name of hlm appium |
 | hlmappium.port | int | `4723` | hlm appium default port |
@@ -29,21 +29,21 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.environment.java_opts | object | `{"Xms":"-Xms1024m","Xmx":"-Xmx2048m"}` | hlm backend java_opts configuration |
 | hlmbackend.environment.key_selector_url | bool | `false` | hlm backend key_selector_url can be `true` or `false` |
 | hlmbackend.image | string | `"healenium/hlm-backend:3.4.5"` | hlm backend image configuration |
-| hlmbackend.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":15,"successThreshold":1,"timeoutSeconds":10}` | hlm backend livenessProbe configuration |
+| hlmbackend.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":15,"successThreshold":1,"timeoutSeconds":10}` | hlm backend livenessProbe configuration |
 | hlmbackend.name | string | `"hlm-backend"` | default name of hlm backend |
 | hlmbackend.port | int | `7878` | hlm backend default port |
 | hlmbackend.priorityClassName | string | `""` | hlm backend priorityClassName |
-| hlmbackend.readinessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend readinessProbe configuration |
+| hlmbackend.readinessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend readinessProbe configuration |
 | hlmbackend.resources | object | `{"limits":{"cpu":"1000m","memory":"2048Mi"},"requests":{"cpu":"200m","memory":"1024Mi"}}` | hlm backend resources configuration |
 | hlmbackend.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm backend securityContext |
 | hlmnoderelay.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm node relay containerSecurityContext |
-| hlmnoderelay.environment.maxSessions | int | `1` | hlm node relay maxSessions  |
-| hlmnoderelay.environment.se_event_bus_publish_port | int | `4442` | hlm node relay default se_event_bus_publish_port  |
-| hlmnoderelay.environment.se_event_bus_subscribe_port | int | `4443` | hlm node relay default se_event_bus_subscribe_port  |
+| hlmnoderelay.environment.maxSessions | int | `1` | hlm node relay maxSessions |
+| hlmnoderelay.environment.se_event_bus_publish_port | int | `4442` | hlm node relay default se_event_bus_publish_port |
+| hlmnoderelay.environment.se_event_bus_subscribe_port | int | `4443` | hlm node relay default se_event_bus_subscribe_port |
 | hlmnoderelay.environment.se_node_relay_browser_name | string | `"chrome"` | hlm node relay se_node_relay_browser_name |
 | hlmnoderelay.environment.se_node_relay_platform_name | string | `"android"` | hlm node relay se_node_relay_platform_name |
 | hlmnoderelay.environment.se_node_relay_platform_version | int | `12` | hlm node relay se_node_relay_platform_version |
-| hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` | hlm node relay default se_node_relay_status_endpoint  |
+| hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` | hlm node relay default se_node_relay_status_endpoint |
 | hlmnoderelay.image | string | `"selenium/node-base:4.22.0"` | hlm node relay image configuration |
 | hlmnoderelay.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay livenessProbe configuration |
 | hlmnoderelay.name | string | `"hlm-node-relay"` | default name of hlm node relay |
@@ -71,7 +71,7 @@ Healenium Helm chart for Kubernetes
 | hlmproxy.resources | object | `{"limits":{"cpu":"1000m","memory":"2048Mi"},"requests":{"cpu":"200m","memory":"1024Mi"}}` | hlm proxy resources configuration |
 | hlmproxy.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm proxy securityContext |
 | imitator.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]},"readOnlyRootFilesystem":true}` | hlm selector imitator containerSecurityContext |
-| imitator.image | string | `"healenium/hlm-selector-imitator:1.3"` | hlm selector imitator image configuration |
+| imitator.image | string | `"healenium/hlm-selector-imitator:1.4"` | hlm selector imitator image configuration |
 | imitator.livenessProbe | object | `{"failureThreshold":3,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm selector imitator livenessProbe configuration |
 | imitator.name | string | `"hlm-selector-imitator"` | default name of hlm selector imitator |
 | imitator.port | int | `8000` | hlm selector imitator default port |
