@@ -345,7 +345,7 @@ hlmnoderelay:
 
   # -- hlm node relay containerSecurityContext
   containerSecurityContext:
-    allowPrivilegeEscalation: false
+    allowPrivilegeEscalation: false 
     capabilities:
       drop:
         - NET_RAW
@@ -370,20 +370,28 @@ hlmnoderelay:
 
   # hlm node relay additional environment variables
   environment:
-    - name: "SE_EVENT_BUS_PUBLISH_PORT"
-      value: "4442"
-    - name: "SE_EVENT_BUS_SUBSCRIBE_PORT"
-      value: "4443"
-    - name: "SE_NODE_RELAY_STATUS_ENDPOINT"
-      value: "/status"
-    - name: "SE_NODE_RELAY_MAX_SESSIONS"
-      value: "1"
-    - name: "SE_NODE_RELAY_BROWSER_NAME"
-      value: "chrome"
-    - name: "SE_NODE_RELAY_PLATFORM_NAME"
-      value: "android"
-    - name: "SE_NODE_RELAY_PLATFORM_VERSION"
-      value: "12"
+
+    # -- hlm node relay default se_event_bus_publish_port
+    se_event_bus_publish_port: 4442
+
+    # -- hlm node relay default se_event_bus_subscribe_port
+    se_event_bus_subscribe_port: 4443
+
+    # -- hlm node relay default se_node_relay_status_endpoint
+    se_node_relay_status_endpoint: "/status"
+
+    # -- hlm node relay maxSessions
+    maxSessions: 1
+
+    # -- hlm node relay se_node_relay_browser_name
+    se_node_relay_browser_name: chrome
+
+    # -- hlm node relay se_node_relay_platform_name
+    se_node_relay_platform_name: android
+
+    # -- hlm node relay se_node_relay_platform_version
+    se_node_relay_platform_version: 12
+
 
 ## Ingress configuration
 ingress:

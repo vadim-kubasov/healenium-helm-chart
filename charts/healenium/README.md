@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.5.0](https://img.shields.io/badge/Version-1.5.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -40,20 +40,13 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.resources | object | `{"limits":{"cpu":"1000m","memory":"2048Mi"},"requests":{"cpu":"200m","memory":"1024Mi"}}` | hlm backend resources configuration |
 | hlmbackend.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm backend securityContext |
 | hlmnoderelay.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm node relay containerSecurityContext |
-| hlmnoderelay.environment[0].name | string | `"SE_EVENT_BUS_PUBLISH_PORT"` |  |
-| hlmnoderelay.environment[0].value | string | `"4442"` |  |
-| hlmnoderelay.environment[1].name | string | `"SE_EVENT_BUS_SUBSCRIBE_PORT"` |  |
-| hlmnoderelay.environment[1].value | string | `"4443"` |  |
-| hlmnoderelay.environment[2].name | string | `"SE_NODE_RELAY_STATUS_ENDPOINT"` |  |
-| hlmnoderelay.environment[2].value | string | `"/status"` |  |
-| hlmnoderelay.environment[3].name | string | `"SE_NODE_RELAY_MAX_SESSIONS"` |  |
-| hlmnoderelay.environment[3].value | string | `"1"` |  |
-| hlmnoderelay.environment[4].name | string | `"SE_NODE_RELAY_BROWSER_NAME"` |  |
-| hlmnoderelay.environment[4].value | string | `"chrome"` |  |
-| hlmnoderelay.environment[5].name | string | `"SE_NODE_RELAY_PLATFORM_NAME"` |  |
-| hlmnoderelay.environment[5].value | string | `"android"` |  |
-| hlmnoderelay.environment[6].name | string | `"SE_NODE_RELAY_PLATFORM_VERSION"` |  |
-| hlmnoderelay.environment[6].value | string | `"12"` |  |
+| hlmnoderelay.environment.maxSessions | int | `1` | hlm node relay maxSessions |
+| hlmnoderelay.environment.se_event_bus_publish_port | int | `4442` | hlm node relay default se_event_bus_publish_port |
+| hlmnoderelay.environment.se_event_bus_subscribe_port | int | `4443` | hlm node relay default se_event_bus_subscribe_port |
+| hlmnoderelay.environment.se_node_relay_browser_name | string | `"chrome"` | hlm node relay se_node_relay_browser_name |
+| hlmnoderelay.environment.se_node_relay_platform_name | string | `"android"` | hlm node relay se_node_relay_platform_name |
+| hlmnoderelay.environment.se_node_relay_platform_version | int | `12` | hlm node relay se_node_relay_platform_version |
+| hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` | hlm node relay default se_node_relay_status_endpoint |
 | hlmnoderelay.image | string | `"selenium/node-base:4.22.0"` | hlm node relay image configuration |
 | hlmnoderelay.livenessProbe | object | `{"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay livenessProbe configuration |
 | hlmnoderelay.name | string | `"hlm-node-relay"` | default name of hlm node relay |
