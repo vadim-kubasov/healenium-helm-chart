@@ -100,3 +100,15 @@ spec:
             successThreshold: {{ .Values.hlmbackend.readinessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmbackend.readinessProbe.failureThreshold }}
           {{- end }}
+          volumeMounts:
+            - mountPath: /screenshots
+              name: screenshots
+            - mountPath: /logs
+              name: logs
+      volumes:
+        - name: screenshots
+          persistentVolumeClaim:
+            claimName: {{ .Values.hlmbackend.name }}-screenshots
+        - name: logs
+          persistentVolumeClaim:
+            claimName: {{ .Values.hlmbackend.name }}-logs
