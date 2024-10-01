@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.7.0](https://img.shields.io/badge/Version-1.7.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.9.0](https://img.shields.io/badge/Version-1.9.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -33,6 +33,7 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.name | string | `"hlm-backend"` | default name of hlm backend |
 | hlmbackend.port | int | `7878` | hlm backend default port |
 | hlmbackend.priorityClassName | string | `""` | hlm backend priorityClassName |
+| hlmbackend.pvc | object | `{"accessModes":["ReadWriteOnce"],"annotations":{},"storageClassName":"","storageSize":"30Gi"}` | hlm backend pvc configuration |
 | hlmbackend.readinessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend readinessProbe configuration |
 | hlmbackend.resources | object | `{"limits":{"cpu":"1000m","memory":"2048Mi"},"requests":{"cpu":"200m","memory":"1024Mi"}}` | hlm backend resources configuration |
 | hlmbackend.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm backend securityContext |

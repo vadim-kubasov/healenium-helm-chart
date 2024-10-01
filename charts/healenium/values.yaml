@@ -77,6 +77,14 @@ hlmbackend:
     # -- hlm backend hlm_log_level can be `info` or `debug`
     hlm_log_level: info
 
+  # -- hlm backend pvc configuration
+  pvc:
+    annotations: {}
+    accessModes:
+      - ReadWriteOnce
+    storageSize: 30Gi
+    storageClassName: ""
+
 ## Postgresql configuration
 postgresql:
 
