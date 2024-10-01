@@ -79,7 +79,6 @@ hlmbackend:
 
   # -- hlm backend pvc configuration
   pvc:
-    annotations: {}
     accessModes:
       - ReadWriteOnce
     storageSize: 30Gi

@@ -5,12 +5,6 @@ metadata:
   labels:
     app: {{ include "healenium.fullname" . }}
     component: {{ .Values.hlmbackend.name }}
-  {{- with .Values.hlmbackend.pvc.annotations }}
-  {{- if (hasKey .) }}
-  annotations:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
-  {{- end }}
 spec:
   accessModes:
     {{- range .Values.hlmbackend.pvc.accessModes }}
@@ -32,12 +26,6 @@ metadata:
   labels:
     app: {{ include "healenium.fullname" . }}
     component: {{ .Values.hlmbackend.name }}
-  {{- with .Values.hlmbackend.pvc.annotations }}
-  {{- if (hasKey .) }}
-  annotations:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
-  {{- end }}
 spec:
   accessModes:
     {{- range .Values.hlmbackend.pvc.accessModes }}
