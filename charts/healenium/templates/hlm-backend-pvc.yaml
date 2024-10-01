@@ -20,28 +20,3 @@ spec:
   {{- if .Values.hlmbackend.pvc.storageClassName }}
   storageClassName: {{ .Values.hlmbackend.pvc.storageClassName | quote }}
   {{- end }}
-
----
-
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: {{ .Values.hlmbackend.name }}-logs
-  labels:
-    app: {{ include "healenium.fullname" . }}
-    component: {{ .Values.hlmbackend.name }}
-  annotations:
-    {{- with .Values.hlmbackend.pvc.annotations }}
-    {{- toYaml . | nindent 4 }}
-    {{- end }}
-spec:
-  accessModes:
-    {{- range .Values.hlmbackend.pvc.accessModes }}
-    - {{ . | quote }}
-    {{- end }}
-  resources:
-    requests:
-      storage: {{ .Values.hlmbackend.pvc.storageSize }}
-  {{- if .Values.hlmbackend.pvc.storageClassName }}
-  storageClassName: {{ .Values.hlmbackend.pvc.storageClassName | quote }}
-  {{- end }}
