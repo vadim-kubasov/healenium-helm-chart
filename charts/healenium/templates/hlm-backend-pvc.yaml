@@ -5,6 +5,10 @@ metadata:
   labels:
     app: {{ include "healenium.fullname" . }}
     component: {{ .Values.hlmbackend.name }}
+  annotations:
+    {{- with .Values.hlmbackend.pvc.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   accessModes:
     {{- range .Values.hlmbackend.pvc.accessModes }}
@@ -26,6 +30,10 @@ metadata:
   labels:
     app: {{ include "healenium.fullname" . }}
     component: {{ .Values.hlmbackend.name }}
+  annotations:
+    {{- with .Values.hlmbackend.pvc.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   accessModes:
     {{- range .Values.hlmbackend.pvc.accessModes }}
