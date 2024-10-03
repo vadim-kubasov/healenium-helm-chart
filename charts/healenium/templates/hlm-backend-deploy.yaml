@@ -65,8 +65,10 @@ spec:
               value: "{{ .Values.hlmbackend.environment.find_elements_auto_healing }}"
             - name: HLM_LOG_LEVEL
               value: {{ .Values.hlmbackend.environment.hlm_log_level }}
+          {{- if .Values.hlmbackend.resources }}
           resources:
-            {{ toYaml .Values.hlmbackend.resources | indent 10 }}
+            {{ toYaml .Values.hlmbackend.resources | nindent 12 }}
+          {{- end }}
           {{- if .Values.hlmbackend.containerSecurityContext }}
           securityContext:
             {{ toYaml .Values.hlmbackend.containerSecurityContext | nindent 12 }}
