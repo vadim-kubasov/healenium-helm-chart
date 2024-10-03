@@ -14,13 +14,7 @@ hlmbackend:
   priorityClassName: ""
 
   # -- hlm backend resources configuration
-  resources:
-    requests:
-      cpu: 200m
-      memory: 1024Mi
-    limits:
-      cpu: 1000m
-      memory: 2048Mi
+  resources: {}
 
   # -- hlm backend securityContext
   securityContext:

@@ -66,12 +66,7 @@ spec:
             - name: HLM_LOG_LEVEL
               value: {{ .Values.hlmbackend.environment.hlm_log_level }}
           resources:
-            requests:
-              cpu: {{ .Values.hlmbackend.resources.requests.cpu }}
-              memory: {{ .Values.hlmbackend.resources.requests.memory }}
-            limits:
-              cpu: {{ .Values.hlmbackend.resources.limits.cpu }}
-              memory: {{ .Values.hlmbackend.resources.limits.memory }}
+            {{ toYaml .Values.hlmbackend.resources | indent 10 }}
           {{- if .Values.hlmbackend.containerSecurityContext }}
           securityContext:
             {{ toYaml .Values.hlmbackend.containerSecurityContext | nindent 12 }}
