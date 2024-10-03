@@ -44,6 +44,10 @@ spec:
               value: "{{ .Values.hlmnoderelay.environment.se_node_relay_platform_name }}"
             - name: "SE_NODE_RELAY_PLATFORM_VERSION"
               value: "{{ .Values.hlmnoderelay.environment.se_node_relay_platform_version }}"
+            - name: SE_NODE_OVERRIDE_MAX_SESSIONS
+              value: "{{ .Values.hlmnoderelay.environment.se_node_override_max_sessions }}"
+            - name: SE_DRAIN_AFTER_SESSION_COUNT
+              value: "{{ .Values.hlmnoderelay.environment.se_drain_after_session_count }}"
           resources:
             requests:
               cpu: {{ .Values.hlmnoderelay.resources.requests.cpu }}
