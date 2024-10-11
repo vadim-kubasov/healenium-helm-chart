@@ -28,17 +28,15 @@ spec:
           ports:
             - containerPort: {{ .Values.imitator.port }}
               protocol: TCP
+          {{- if .Values.imitator.resources }}
           resources:
-            requests:
-              cpu: {{ .Values.imitator.resources.requests.cpu }}
-              memory: {{ .Values.imitator.resources.requests.memory }}
-            limits:
-              cpu: {{ .Values.imitator.resources.limits.cpu }}
-              memory: {{ .Values.imitator.resources.limits.memory }}
+            {{ toYaml .Values.imitator.resources | nindent 12 }}
+          {{- end }}
           {{- if .Values.imitator.containerSecurityContext }}
           securityContext:
             {{ toYaml .Values.imitator.containerSecurityContext | nindent 12 }}
           {{- end }}
+          {{- if .Values.imitator.livenessProbe.enabled }}
           livenessProbe:
             httpGet:
               path: /
@@ -49,6 +47,8 @@ spec:
             periodSeconds: {{ .Values.imitator.livenessProbe.periodSeconds }}
             successThreshold: {{ .Values.imitator.livenessProbe.successThreshold }}
             failureThreshold: {{ .Values.imitator.livenessProbe.failureThreshold }}
+          {{- end }}
+          {{- if .Values.imitator.readinessProbe.enabled }}
           readinessProbe:
             httpGet:
               path: /
@@ -59,3 +59,4 @@ spec:
             periodSeconds: {{ .Values.imitator.readinessProbe.periodSeconds }}
             successThreshold: {{ .Values.imitator.readinessProbe.successThreshold }}
             failureThreshold: {{ .Values.imitator.readinessProbe.failureThreshold }}
+          {{- end }}
