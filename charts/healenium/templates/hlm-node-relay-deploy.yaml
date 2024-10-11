@@ -48,17 +48,15 @@ spec:
               value: "{{ .Values.hlmnoderelay.environment.se_node_override_max_sessions }}"
             - name: SE_DRAIN_AFTER_SESSION_COUNT
               value: "{{ .Values.hlmnoderelay.environment.se_drain_after_session_count }}"
+          {{- if .Values.hlmnoderelay.resources }}
           resources:
-            requests:
-              cpu: {{ .Values.hlmnoderelay.resources.requests.cpu }}
-              memory: {{ .Values.hlmnoderelay.resources.requests.memory }}
-            limits:
-              cpu: {{ .Values.hlmnoderelay.resources.limits.cpu }}
-              memory: {{ .Values.hlmnoderelay.resources.limits.memory }}
+            {{ toYaml .Values.hlmnoderelay.resources | nindent 12 }}
+          {{- end }}
           {{- if .Values.hlmnoderelay.containerSecurityContext }}
           securityContext:
             {{ toYaml .Values.hlmnoderelay.containerSecurityContext | nindent 12 }}
           {{- end }}
+          {{- if .Values.hlmnoderelay.livenessProbe.enabled }}
           livenessProbe:
             httpGet:
               path: /status
@@ -69,6 +67,8 @@ spec:
             periodSeconds: {{ .Values.hlmnoderelay.livenessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmnoderelay.livenessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmnoderelay.livenessProbe.failureThreshold }}
+          {{- end }}
+          {{- if .Values.hlmnoderelay.readinessProbe.enabled }}
           readinessProbe:
             httpGet:
               path: /status
@@ -79,4 +79,5 @@ spec:
             periodSeconds: {{ .Values.hlmnoderelay.readinessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmnoderelay.readinessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmnoderelay.readinessProbe.failureThreshold }}
+          {{- end }}
 {{- end }}

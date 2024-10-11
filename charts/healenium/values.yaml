@@ -344,13 +344,13 @@ hlmnoderelay:
   priorityClassName: ""
 
   # -- hlm node relay resources configuration
-  resources:
-    requests:
-      cpu: 50m
-      memory: 550Mi
-    limits:
-      cpu: 150m
-      memory: 900Mi
+  resources: {}
+    # requests:
+    #   cpu: 50m
+    #   memory: 550Mi
+    # limits:
+    #   cpu: 150m
+    #   memory: 900Mi
 
   # -- hlm node relay securityContext
   securityContext:
@@ -367,6 +367,7 @@ hlmnoderelay:
 
   # -- hlm node relay livenessProbe configuration
   livenessProbe:
+    enabled: true
     initialDelaySeconds: 50
     timeoutSeconds: 10
     periodSeconds: 30
@@ -375,6 +376,7 @@ hlmnoderelay:
 
   # -- hlm node relay readinessProbe configuration
   readinessProbe:
+    enabled: true
     initialDelaySeconds: 50
     timeoutSeconds: 10
     periodSeconds: 30
