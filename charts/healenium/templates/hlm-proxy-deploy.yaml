@@ -48,17 +48,15 @@ spec:
               value: "http://{{ .Values.imitator.name }}:{{ .Values.imitator.port }}"
             - name: HLM_LOG_LEVEL
               value: {{ .Values.hlmproxy.environment.hlm_log_level }}
+          {{- if .Values.hlmproxy.resources }}
           resources:
-            requests:
-              cpu: {{ .Values.hlmproxy.resources.requests.cpu }}
-              memory: {{ .Values.hlmproxy.resources.requests.memory }}
-            limits:
-              cpu: {{ .Values.hlmproxy.resources.limits.cpu }}
-              memory: {{ .Values.hlmproxy.resources.limits.memory }}
+            {{ toYaml .Values.hlmproxy.resources | nindent 12 }}
+          {{- end }}
           {{- if .Values.hlmproxy.containerSecurityContext }}
           securityContext:
             {{ toYaml .Values.hlmproxy.containerSecurityContext | nindent 12 }}
           {{- end }}
+          {{- if .Values.hlmproxy.livenessProbe.enabled }}
           livenessProbe:
             httpGet:
               path: /status
@@ -69,6 +67,8 @@ spec:
             periodSeconds: {{ .Values.hlmproxy.livenessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmproxy.livenessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmproxy.livenessProbe.failureThreshold }}
+          {{- end }}
+          {{- if .Values.hlmproxy.readinessProbe.enabled }}
           readinessProbe:
             httpGet:
               path: /status
@@ -79,4 +79,5 @@ spec:
             periodSeconds: {{ .Values.hlmproxy.readinessProbe.periodSeconds }}
             successThreshold: {{ .Values.hlmproxy.readinessProbe.successThreshold }}
             failureThreshold: {{ .Values.hlmproxy.readinessProbe.failureThreshold }}
+          {{- end }}
   {{- end }}
