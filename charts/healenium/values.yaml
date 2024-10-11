@@ -283,13 +283,13 @@ hlmappium:
   priorityClassName: ""
 
   # -- hlm appium resources configuration
-  resources:
-    requests:
-      cpu: 50m
-      memory: 400Mi
-    limits:
-      cpu: 150m
-      memory: 800Mi
+  resources: {}
+    # requests:
+    #   cpu: 50m
+    #   memory: 400Mi
+    # limits:
+    #   cpu: 150m
+    #   memory: 800Mi
 
   # -- hlm appium securityContext
   securityContext:
@@ -306,6 +306,7 @@ hlmappium:
 
   # -- hlm appium livenessProbe configuration
   livenessProbe:
+    enabled: true
     initialDelaySeconds: 60
     timeoutSeconds: 10
     periodSeconds: 30
@@ -314,6 +315,7 @@ hlmappium:
 
   # -- hlm appium readinessProbe configuration
   readinessProbe:
+    enabled: true
     initialDelaySeconds: 60
     timeoutSeconds: 10
     periodSeconds: 30
