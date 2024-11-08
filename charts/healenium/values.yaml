@@ -184,7 +184,7 @@ hlmproxy:
   name: hlm-proxy
 
   # -- hlm proxy image configuration
-  image: healenium/hlm-proxy:2.1.1
+  image: healenium/hlm-proxy:2.1.2
 
   # -- hlm proxy default port
   port: 8085
