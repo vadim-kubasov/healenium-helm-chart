@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.18.0](https://img.shields.io/badge/Version-1.18.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.19.0](https://img.shields.io/badge/Version-1.19.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -14,7 +14,7 @@ Healenium Helm chart for Kubernetes
 |-----|------|---------|-------------|
 | hlmappium.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm appium containerSecurityContext |
 | hlmappium.environment.remote_adb_polling_sec | int | `60` | hlm appium remote_adb_polling_sec |
-| hlmappium.image | string | `"appium/appium:v2.11.2-p0"` | hlm appium image configuration |
+| hlmappium.image | string | `"appium/appium:v2.11.4-p0"` | hlm appium image configuration |
 | hlmappium.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm appium livenessProbe configuration |
 | hlmappium.name | string | `"hlm-appium"` | default name of hlm appium |
 | hlmappium.port | int | `4723` | hlm appium default port |
@@ -47,7 +47,7 @@ Healenium Helm chart for Kubernetes
 | hlmnoderelay.environment.se_node_relay_platform_name | string | `"android"` |  |
 | hlmnoderelay.environment.se_node_relay_platform_version | int | `12` |  |
 | hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` |  |
-| hlmnoderelay.image | string | `"selenium/node-base:4.22.0"` | hlm node relay image configuration |
+| hlmnoderelay.image | string | `"selenium/node-base:4.26.0"` | hlm node relay image configuration |
 | hlmnoderelay.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay livenessProbe configuration |
 | hlmnoderelay.name | string | `"hlm-node-relay"` | default name of hlm node relay |
 | hlmnoderelay.port | int | `5555` | hlm node relay default port |
@@ -65,7 +65,7 @@ Healenium Helm chart for Kubernetes
 | hlmproxy.healing.healenabled | bool | `true` | hlm proxy healenabled can be `info` or `debug` |
 | hlmproxy.healing.recoverytries | int | `1` | hlm proxy recoverytries |
 | hlmproxy.healing.scorecap | float | `0.6` | hlm proxy scorecap |
-| hlmproxy.image | string | `"healenium/hlm-proxy:2.1.1"` | hlm proxy image configuration |
+| hlmproxy.image | string | `"healenium/hlm-proxy:2.1.2"` | hlm proxy image configuration |
 | hlmproxy.livenessProbe | object | `{"enabled":true,"failureThreshold":3,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm proxy livenessProbe configuration |
 | hlmproxy.name | string | `"hlm-proxy"` | default name of hlm proxy imitator |
 | hlmproxy.port | int | `8085` | hlm proxy default port |
