@@ -13,73 +13,77 @@ spec:
   {{- range $host := .Values.ingress.hosts }}
   - host: {{ $host }}
     http:
-      paths: 
+      paths:
       - path: /healenium
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmBackendName }}
             port:
               name: headless
       - path: /screenshots
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmBackendName }}
             port:
               name: headless
       - path: /imitate
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmImitatorName }}
             port:
               name: headless
       - path: /docs
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmImitatorName }}
             port:
               name: headless
+      {{- if .Values.hlmproxy.enable }}
       - path: /
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmProxyName }}
             port:
               name: headless
+      {{- end }}
   {{- end -}}
 {{ else }}
   - http:
-      paths: 
+      paths:
       - path: /healenium
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmBackendName }}
             port:
               name: headless
       - path: /imitate
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmImitatorName }}
             port:
               name: headless
       - path: /docs
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmImitatorName }}
             port:
               name: headless
+      {{- if .Values.hlmproxy.enable }}
       - path: /
-        pathType: Prefix  
+        pathType: Prefix
         backend:
           service:
             name: {{ $hlmProxyName }}
             port:
               name: headless
+      {{- end }}
 {{ end }}
 {{- end }}
