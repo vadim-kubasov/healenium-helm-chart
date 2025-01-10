@@ -85,7 +85,6 @@ Healenium Helm chart for Kubernetes
 | ingress.enable | bool | `true` | enable ingress |
 | ingress.hosts | list | `["healenium.k8s.com"]` | list of hosts to ingress |
 | ingress.ingressClassName | string | `"nginx"` | Define ingressClassName |
-| ingress.usedomainname | bool | `true` | if you have some domain name set ingress.usedomainname to true |
 | postgresql.endpoint.address | string | `"db-postgresql.default.svc.cluster.local"` | postgresql endpoint |
 | postgresql.endpoint.dbName | string | `"healenium"` | postgresql database name |
 | postgresql.endpoint.password | string | `"YDk2nmNs4s9aCP6K"` | postgresql password |

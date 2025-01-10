@@ -403,9 +403,6 @@ ingress:
   # -- enable ingress
   enable: true
 
-  # -- if you have some domain name set ingress.usedomainname to true
-  usedomainname: true
-
   # -- Define ingressClassName
   ingressClassName: nginx
 
