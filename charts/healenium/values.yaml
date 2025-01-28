@@ -177,6 +177,7 @@ imitator:
 ## Hlm proxy configuration
 hlmproxy:
 
+  # IF YOU USE HLM-WEB FOR JAVA TESTS SET ENABLE TO false
   # -- if you use hlm-web for java tests set enable to false
   enable: true
 
@@ -267,6 +268,7 @@ hlmproxy:
     # -- hlm proxy scorecap
     scorecap: .6
 
+# Use hlm-appium if hlmproxy.enable is true
 ## Hlm appium configuration
 hlmappium:
 
@@ -328,6 +330,7 @@ hlmappium:
     # -- hlm appium remote_adb_polling_sec
     remote_adb_polling_sec: 60
 
+# Use hlm-node-relay if hlmproxy.enable is true
 ## Hlm node relay configuration
 hlmnoderelay:
 
