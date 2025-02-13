@@ -338,7 +338,7 @@ hlmnoderelay:
   name: hlm-node-relay
 
   # -- hlm node relay image configuration
-  image: selenium/node-base:4.26.0
+  image: selenium/node-base:4.28.1
 
   # -- hlm node relay default port
   port: 5555
