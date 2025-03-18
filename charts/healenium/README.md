@@ -47,7 +47,7 @@ Healenium Helm chart for Kubernetes
 | hlmnoderelay.environment.se_node_relay_platform_name | string | `"android"` |  |
 | hlmnoderelay.environment.se_node_relay_platform_version | int | `12` |  |
 | hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` |  |
-| hlmnoderelay.image | string | `"selenium/node-base:4.26.0"` | hlm node relay image configuration |
+| hlmnoderelay.image | string | `"selenium/node-base:4.28.1"` | hlm node relay image configuration |
 | hlmnoderelay.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay livenessProbe configuration |
 | hlmnoderelay.name | string | `"hlm-node-relay"` | default name of hlm node relay |
 | hlmnoderelay.port | int | `5555` | hlm node relay default port |
@@ -57,7 +57,6 @@ Healenium Helm chart for Kubernetes
 | hlmnoderelay.securityContext | object | `{"seccompProfile":{"type":"RuntimeDefault"}}` | hlm node relay securityContext |
 | hlmproxy.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]},"readOnlyRootFilesystem":true}` | hlm proxy containerSecurityContext |
 | hlmproxy.enable | bool | `true` | if you use hlm-web for java tests set enable to false |
-| hlmproxy.environment.appium_server_url | string | `"http://hlm-appium:4723/wd/hub"` | address to appium |
 | hlmproxy.environment.hlm_log_level | string | `"info"` | hlm proxy hlm_log_level can be `info` or `debug` |
 | hlmproxy.environment.selenium_host | string | `"selenium-hub"` | selenium host |
 | hlmproxy.environment.selenium_https | bool | `false` | selenium protocol |

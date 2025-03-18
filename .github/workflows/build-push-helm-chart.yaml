@@ -85,7 +85,7 @@ jobs:
       - name: Verify Helm chart in ECR
         run: |
           aws ecr describe-images --repository-name $CHART_NAME --region us-west-2
-      
+
       - name: Create and push tag
         env:
           TAG_NAME: ${{ needs.build.outputs.new-tag }}

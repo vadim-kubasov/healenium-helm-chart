@@ -38,8 +38,8 @@ spec:
               value: "{{ .Values.hlmproxy.healing.scorecap }}"
             - name: SELENIUM_SERVER_URL
               value: "{{ if .Values.hlmproxy.environment.selenium_https }}https://{{ else }}http://{{ end }}{{ .Values.hlmproxy.environment.selenium_host }}:{{ .Values.hlmproxy.environment.selenium_port }}"
-            - name: APPIUM_SERVER_URL
-              value: {{ .Values.hlmproxy.environment.appium_server_url }}
+            # - name: APPIUM_SERVER_URL
+            #   value: {{ .Values.hlmproxy.environment.appium_server_url }}
             - name: HEALENIUM_SERVICE
               value: "http://{{ .Values.hlmbackend.name }}:{{ .Values.hlmbackend.port }}"
             - name: HEALENIUM_SERVER_URL
