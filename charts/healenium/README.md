@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.21.0](https://img.shields.io/badge/Version-1.21.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.22.0](https://img.shields.io/badge/Version-1.22.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -13,6 +13,7 @@ Healenium Helm chart for Kubernetes
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | hlmappium.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm appium containerSecurityContext |
+| hlmappium.enable | bool | `true` | Set to enable to true is hlmproxy equals true |
 | hlmappium.environment.remote_adb_polling_sec | int | `60` | hlm appium remote_adb_polling_sec |
 | hlmappium.image | string | `"appium/appium:v2.11.4-p0"` | hlm appium image configuration |
 | hlmappium.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm appium livenessProbe configuration |

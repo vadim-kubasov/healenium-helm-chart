@@ -272,6 +272,9 @@ hlmproxy:
 ## Hlm appium configuration
 hlmappium:
 
+  # -- Set to enable to true is hlmproxy equals true
+  enable: true
+
   # -- default name of hlm appium
   name: hlm-appium
 
@@ -330,7 +333,7 @@ hlmappium:
     # -- hlm appium remote_adb_polling_sec
     remote_adb_polling_sec: 60
 
-# Use hlm-node-relay if hlmproxy.enable is true
+# Use hlm-node-relay if hlmappium.enable is true
 ## Hlm node relay configuration
 hlmnoderelay:
 
