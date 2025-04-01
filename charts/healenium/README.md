@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.22.0](https://img.shields.io/badge/Version-1.22.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 1.23.0](https://img.shields.io/badge/Version-1.23.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -29,7 +29,7 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.environment.hlm_log_level | string | `"info"` | hlm backend hlm_log_level can be `info` or `debug` |
 | hlmbackend.environment.java_opts | object | `{"Xms":"-Xms1024m","Xmx":"-Xmx2048m"}` | hlm backend java_opts configuration |
 | hlmbackend.environment.key_selector_url | bool | `false` | hlm backend key_selector_url can be `true` or `false` |
-| hlmbackend.image | string | `"healenium/hlm-backend:3.4.6"` | hlm backend image configuration |
+| hlmbackend.image | string | `"healenium/hlm-backend:3.4.7"` | hlm backend image configuration |
 | hlmbackend.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":15,"successThreshold":1,"timeoutSeconds":10}` | hlm backend livenessProbe configuration |
 | hlmbackend.name | string | `"hlm-backend"` | default name of hlm backend |
 | hlmbackend.port | int | `7878` | hlm backend default port |
@@ -65,7 +65,7 @@ Healenium Helm chart for Kubernetes
 | hlmproxy.healing.healenabled | bool | `true` | hlm proxy healenabled can be `info` or `debug` |
 | hlmproxy.healing.recoverytries | int | `1` | hlm proxy recoverytries |
 | hlmproxy.healing.scorecap | float | `0.6` | hlm proxy scorecap |
-| hlmproxy.image | string | `"healenium/hlm-proxy:2.1.2"` | hlm proxy image configuration |
+| hlmproxy.image | string | `"healenium/hlm-proxy:2.1.5"` | hlm proxy image configuration |
 | hlmproxy.livenessProbe | object | `{"enabled":true,"failureThreshold":3,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm proxy livenessProbe configuration |
 | hlmproxy.name | string | `"hlm-proxy"` | default name of hlm proxy imitator |
 | hlmproxy.port | int | `8085` | hlm proxy default port |
@@ -74,7 +74,7 @@ Healenium Helm chart for Kubernetes
 | hlmproxy.resources | object | `{}` | hlm proxy resources configuration |
 | hlmproxy.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm proxy securityContext |
 | imitator.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]},"readOnlyRootFilesystem":true}` | hlm selector imitator containerSecurityContext |
-| imitator.image | string | `"healenium/hlm-selector-imitator:1.4"` | hlm selector imitator image configuration |
+| imitator.image | string | `"healenium/hlm-selector-imitator:1.5"` | hlm selector imitator image configuration |
 | imitator.livenessProbe | object | `{"enabled":true,"failureThreshold":3,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm selector imitator livenessProbe configuration |
 | imitator.name | string | `"hlm-selector-imitator"` | default name of hlm selector imitator |
 | imitator.port | int | `8000` | hlm selector imitator default port |
