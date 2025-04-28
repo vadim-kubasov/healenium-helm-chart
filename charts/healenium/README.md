@@ -1,6 +1,6 @@
 # healenium
 
-![Version: 1.23.0](https://img.shields.io/badge/Version-1.23.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
+![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square) ![AppVersion: 1.0.0](https://img.shields.io/badge/AppVersion-1.0.0-informational?style=flat-square)
 
 Healenium Helm chart for Kubernetes
 
@@ -12,17 +12,6 @@ Healenium Helm chart for Kubernetes
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| hlmappium.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm appium containerSecurityContext |
-| hlmappium.enable | bool | `true` | Set to enable to true is hlmproxy equals true |
-| hlmappium.environment.remote_adb_polling_sec | int | `60` | hlm appium remote_adb_polling_sec |
-| hlmappium.image | string | `"appium/appium:v2.11.4-p0"` | hlm appium image configuration |
-| hlmappium.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm appium livenessProbe configuration |
-| hlmappium.name | string | `"hlm-appium"` | default name of hlm appium |
-| hlmappium.port | int | `4723` | hlm appium default port |
-| hlmappium.priorityClassName | string | `""` | hlm appium priorityClassName |
-| hlmappium.readinessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":60,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm appium readinessProbe configuration |
-| hlmappium.resources | object | `{}` | hlm appium resources configuration |
-| hlmappium.securityContext | object | `{"seccompProfile":{"type":"RuntimeDefault"}}` | hlm appium securityContext |
 | hlmbackend.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm backend containerSecurityContext |
 | hlmbackend.environment.collect_metrics | bool | `true` | hlm backend collect_metrics can be `true` or `false` |
 | hlmbackend.environment.find_elements_auto_healing | bool | `false` | hlm backend find_elements_auto_healing can be `true` or `false` |
@@ -38,24 +27,6 @@ Healenium Helm chart for Kubernetes
 | hlmbackend.readinessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":10,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm backend readinessProbe configuration |
 | hlmbackend.resources | object | `{}` | hlm backend resources configuration |
 | hlmbackend.securityContext | object | `{"fsGroup":1001,"runAsGroup":1001,"runAsNonRoot":true,"runAsUser":1001,"seccompProfile":{"type":"RuntimeDefault"}}` | hlm backend securityContext |
-| hlmnoderelay.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]}}` | hlm node relay containerSecurityContext |
-| hlmnoderelay.environment.maxSessions | int | `1` |  |
-| hlmnoderelay.environment.se_drain_after_session_count | int | `0` |  |
-| hlmnoderelay.environment.se_event_bus_publish_port | int | `4442` |  |
-| hlmnoderelay.environment.se_event_bus_subscribe_port | int | `4443` |  |
-| hlmnoderelay.environment.se_node_override_max_sessions | bool | `true` |  |
-| hlmnoderelay.environment.se_node_relay_browser_name | string | `"chrome"` |  |
-| hlmnoderelay.environment.se_node_relay_platform_name | string | `"android"` |  |
-| hlmnoderelay.environment.se_node_relay_platform_version | int | `12` |  |
-| hlmnoderelay.environment.se_node_relay_status_endpoint | string | `"/status"` |  |
-| hlmnoderelay.image | string | `"selenium/node-base:4.28.1"` | hlm node relay image configuration |
-| hlmnoderelay.livenessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay livenessProbe configuration |
-| hlmnoderelay.name | string | `"hlm-node-relay"` | default name of hlm node relay |
-| hlmnoderelay.port | int | `5555` | hlm node relay default port |
-| hlmnoderelay.priorityClassName | string | `""` | hlm node relay priorityClassName |
-| hlmnoderelay.readinessProbe | object | `{"enabled":true,"failureThreshold":5,"initialDelaySeconds":50,"periodSeconds":30,"successThreshold":1,"timeoutSeconds":10}` | hlm node relay readinessProbe configuration |
-| hlmnoderelay.resources | object | `{}` | hlm node relay resources configuration |
-| hlmnoderelay.securityContext | object | `{"seccompProfile":{"type":"RuntimeDefault"}}` | hlm node relay securityContext |
 | hlmproxy.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["NET_RAW","ALL"]},"readOnlyRootFilesystem":true}` | hlm proxy containerSecurityContext |
 | hlmproxy.enable | bool | `true` | if you use hlm-web for java tests set enable to false |
 | hlmproxy.environment.hlm_log_level | string | `"info"` | hlm proxy hlm_log_level can be `info` or `debug` |
