@@ -64,6 +64,7 @@ hlmbackend:
     java_opts:
       Xms: -Xms1024m
       Xmx: -Xmx2048m
+      properties: "" #.Set `-Dproperty_name=property_value` options here. This certain approach (with java_opts as an object) looks a bit ugly, but I don't have time to spend on whole helm refactoring from scratch.
 
     # -- hlm backend key_selector_url can be `true` or `false`
     key_selector_url: false

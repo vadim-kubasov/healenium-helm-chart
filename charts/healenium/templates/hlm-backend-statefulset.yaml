@@ -25,13 +25,13 @@ spec:
       containers:
         - name: hlm-backend
           image: "{{ .Values.hlmbackend.image }}"
-          command: ["java", "{{ .Values.hlmbackend.environment.java_opts.Xms }}", "{{ .Values.hlmbackend.environment.java_opts.Xmx }}", "-jar", "/healenium-backend.jar"]
+          command: ["java", "${JAVA_OPTS}", "-jar", "/healenium-backend.jar"]
           ports:
             - containerPort: {{ .Values.hlmbackend.port }}
               protocol: TCP
           env:
             - name: JAVA_OPTS
-              value: "{{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }}"
+              value: "{{ .Values.hlmbackend.environment.java_opts.Xms }} {{ .Values.hlmbackend.environment.java_opts.Xmx }} {{ .Values.hlmbackend.environment.java_opts.properties }}"
             - name: SPRING_POSTGRES_DB
               valueFrom:
                 secretKeyRef:
