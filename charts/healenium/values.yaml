@@ -5,7 +5,7 @@ hlmbackend:
   name: hlm-backend
 
   # -- hlm backend image configuration
-  image: healenium/hlm-backend:3.4.7
+  image: healenium/hlm-backend:3.4.9
 
   # -- hlm backend default port
   port: 7878
