@@ -10,8 +10,6 @@ on:
 
 env:
   CHART_NAME: "healenium"
-  S3_BUCKET: "helm-charts-610696436048"
-  S3_PREFIX: "healenium"
 
 jobs:
 #   build:
@@ -71,7 +69,7 @@ jobs:
       - name: Helm release
         uses: shellbear/helm-release-action@v0.3
         with:
-          repo: s3://helm-charts-610696436048/
+          repo: s3://helm-charts-610696436048/healenium/
           chart: ./charts/healenium
 
     #   - name: Get build chart
