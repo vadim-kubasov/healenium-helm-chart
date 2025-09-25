@@ -14,43 +14,43 @@ env:
   S3_PREFIX: "healenium"
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    outputs:
-      new-tag: ${{ steps.get-tag.outputs.new-tag }}
-      full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
+#   build:
+#     runs-on: ubuntu-latest
+#     outputs:
+#       new-tag: ${{ steps.get-tag.outputs.new-tag }}
+#       full-chart-name: ${{ steps.get-tag.outputs.full-chart-name }}
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
 
-      - name: Get chart version tag
-        id: get-tag
-        run: |
-          GET_CHART_TAG=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
-          echo "new-tag=$GET_CHART_TAG" >> $GITHUB_OUTPUT
-          echo "full-chart-name=$CHART_NAME-$GET_CHART_TAG" >> $GITHUB_OUTPUT
+#       - name: Get chart version tag
+#         id: get-tag
+#         run: |
+#           GET_CHART_TAG=$(grep '^version:' charts/healenium/Chart.yaml | awk '{print $2}')
+#           echo "new-tag=$GET_CHART_TAG" >> $GITHUB_OUTPUT
+#           echo "full-chart-name=$CHART_NAME-$GET_CHART_TAG" >> $GITHUB_OUTPUT
 
-      - name: Install Helm
-        run: |
-          curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
-          helm plugin install https://github.com/hypnoglow/helm-s3.git
+#       - name: Install Helm
+#         run: |
+#           curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+#           helm plugin install https://github.com/hypnoglow/helm-s3.git
 
-      - name: Helm lint
-        run: helm lint ./charts/healenium
+#       - name: Helm lint
+#         run: helm lint ./charts/healenium
 
-      - name: Build Helm chart
-        run: helm package ./charts/healenium
+#       - name: Build Helm chart
+#         run: helm package ./charts/healenium
 
-      - name: Upload chart file
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ steps.get-tag.outputs.full-chart-name }}
-          path: ${{ steps.get-tag.outputs.full-chart-name }}.tgz
+#       - name: Upload chart file
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: ${{ steps.get-tag.outputs.full-chart-name }}
+#           path: ${{ steps.get-tag.outputs.full-chart-name }}.tgz
 
   push:
     runs-on: ubuntu-latest
-    needs: build
+    # needs: build
 
     steps:
       - name: Checkout
@@ -68,31 +68,37 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: "us-west-2"
 
-      - name: Get build chart
-        uses: actions/download-artifact@v4
+      - name: Helm release
+        uses: shellbear/helm-release-action@v0.3
         with:
-          name: ${{ needs.build.outputs.full-chart-name }}
+          repo: s3://$S3_BUCKET/
+          chart: ./charts/healenium
 
-      - name: Install Helm & helm-s3 plugin
-        run: |
-          curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
-          helm plugin install https://github.com/hypnoglow/helm-s3.git
+    #   - name: Get build chart
+    #     uses: actions/download-artifact@v4
+    #     with:
+    #       name: ${{ needs.build.outputs.full-chart-name }}
 
-      - name: Init repo (once, can be removed after the first launch)
-        run: |
-          helm s3 init s3://$S3_BUCKET/$S3_PREFIX || true
+    #   - name: Install Helm & helm-s3 plugin
+    #     run: |
+    #       curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+    #       helm plugin install https://github.com/hypnoglow/helm-s3.git
 
-      - name: Push Helm chart to S3
-        run: |
-          helm s3 push ${{ needs.build.outputs.full-chart-name }}.tgz s3://$S3_BUCKET/$S3_PREFIX
+    #   - name: Init repo (once, can be removed after the first launch)
+    #     run: |
+    #       helm s3 init s3://$S3_BUCKET/$S3_PREFIX || true
 
-      - name: Verify Helm chart in S3
-        run: |
-          aws s3 ls s3://$S3_BUCKET/$S3_PREFIX/
+    #   - name: Push Helm chart to S3
+    #     run: |
+    #       helm s3 push ${{ needs.build.outputs.full-chart-name }}.tgz s3://$S3_BUCKET/$S3_PREFIX
 
-      - name: Create and push tag
-        env:
-          TAG_NAME: ${{ needs.build.outputs.new-tag }}
-        run: |
-          git tag $TAG_NAME
-          git push origin $TAG_NAME
+    #   - name: Verify Helm chart in S3
+    #     run: |
+    #       aws s3 ls s3://$S3_BUCKET/$S3_PREFIX/
+
+    #   - name: Create and push tag
+    #     env:
+    #       TAG_NAME: ${{ needs.build.outputs.new-tag }}
+    #     run: |
+    #       git tag $TAG_NAME
+    #       git push origin $TAG_NAME
