@@ -71,7 +71,7 @@ jobs:
       - name: Helm release
         uses: shellbear/helm-release-action@v0.3
         with:
-          repo: s3://$S3_BUCKET/
+          repo: s3://helm-charts-610696436048/
           chart: ./charts/healenium
 
     #   - name: Get build chart
